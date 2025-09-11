@@ -68,12 +68,12 @@
             </button>
         </nav>
         <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 border-t border-gray-700">
-            <a href="#services" class="block py-3 text-white hover:text-secondary font-bold">Услуги</a>
+            <a href="#benefits" class="block py-3 text-white hover:text-secondary font-bold">Услуги</a>
             <a href="#main-video" class="block py-3 text-white hover:text-secondary font-bold">Видео</a>
             <a href="#portfolio" class="block py-3 text-white hover:text-secondary font-bold">Портфолио</a>
             <a href="#about" class="block py-3 text-white hover:text-secondary font-bold">О нас</a>
             <a href="#testimonials" class="block py-3 text-white hover:text-secondary font-bold">Отзывы</a>
-            <a href="#application-form" class="block mt-2 bg-secondary text-primary text-center font-bold px-4 py-2 rounded-full hover:bg-yellow-400">Связаться с нами</a>
+            <a href="#contact" class="block mt-2 bg-secondary text-primary text-center font-bold px-4 py-2 rounded-full hover:bg-yellow-400">Связаться с нами</a>
         </div>
     </header>
 
@@ -360,173 +360,173 @@
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mobile menu toggle
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-        
-            if (mobileMenuButton && mobileMenu) {
-                mobileMenuButton.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+    
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Video controls logic
+        const myVideo = document.getElementById('myVideo');
+        const playPauseButton = document.getElementById('playPauseButton');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const videoControlsOverlay = document.getElementById('videoControlsOverlay');
+        const muteToggleButton = document.getElementById('muteToggleButton');
+        const volumeIcon = document.getElementById('volumeIcon');
+
+        function updatePlayPauseIcon() {
+            if (myVideo.paused) {
+                playPauseIcon.classList.remove('fa-pause');
+                playPauseIcon.classList.add('fa-play');
+            } else {
+                playPauseIcon.classList.remove('fa-play');
+                playPauseIcon.classList.add('fa-pause');
             }
+        }
 
-            // Video controls logic
-            const myVideo = document.getElementById('myVideo');
-            const playPauseButton = document.getElementById('playPauseButton');
-            const playPauseIcon = document.getElementById('playPauseIcon');
-            const videoControlsOverlay = document.getElementById('videoControlsOverlay');
-            const muteToggleButton = document.getElementById('muteToggleButton');
-            const volumeIcon = document.getElementById('volumeIcon');
-
-            function updatePlayPauseIcon() {
-                if (myVideo.paused) {
-                    playPauseIcon.classList.remove('fa-pause');
-                    playPauseIcon.classList.add('fa-play');
-                } else {
-                    playPauseIcon.classList.remove('fa-play');
-                    playPauseIcon.classList.add('fa-pause');
-                }
+        function updateVolumeIcon() {
+            if (myVideo.muted) {
+                volumeIcon.classList.remove('fa-volume-up');
+                volumeIcon.classList.add('fa-volume-mute');
+            } else {
+                volumeIcon.classList.remove('fa-volume-mute');
+                volumeIcon.classList.add('fa-volume-up');
             }
+        }
 
-            function updateVolumeIcon() {
-                if (myVideo.muted) {
-                    volumeIcon.classList.remove('fa-volume-up');
-                    volumeIcon.classList.add('fa-volume-mute');
-                } else {
-                    volumeIcon.classList.remove('fa-volume-mute');
-                    volumeIcon.classList.add('fa-volume-up');
-                }
+        // Initial state
+        myVideo.muted = true;
+        updatePlayPauseIcon();
+        updateVolumeIcon();
+
+        // Toggle play/pause on video click
+        myVideo.addEventListener('click', () => {
+            if (myVideo.paused) {
+                myVideo.play();
+            } else {
+                myVideo.pause();
             }
-
-            // Initial state
-            myVideo.muted = true;
             updatePlayPauseIcon();
+        });
+
+        // Toggle play/pause on button click
+        playPauseButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (myVideo.paused) {
+                myVideo.play();
+            } else {
+                myVideo.pause();
+            }
+            updatePlayPauseIcon();
+        });
+
+        // Toggle mute on button click
+        muteToggleButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            myVideo.muted = !myVideo.muted;
             updateVolumeIcon();
+        });
 
-            // Toggle play/pause on video click
-            myVideo.addEventListener('click', () => {
-                if (myVideo.paused) {
-                    myVideo.play();
-                } else {
-                    myVideo.pause();
-                }
-                updatePlayPauseIcon();
-            });
+        // Show overlay when video is paused
+        myVideo.addEventListener('pause', () => {
+            videoControlsOverlay.classList.remove('opacity-0');
+        });
 
-            // Toggle play/pause on button click
-            playPauseButton.addEventListener('click', (e) => {
-                e.stopPropagation(); // Prevent the video click event from firing
-                if (myVideo.paused) {
-                    myVideo.play();
-                } else {
-                    myVideo.pause();
-                }
-                updatePlayPauseIcon();
-            });
+        // Hide overlay when video is playing
+        myVideo.addEventListener('play', () => {
+            videoControlsOverlay.classList.add('opacity-0');
+        });
 
-            // Toggle mute on button click
-            muteToggleButton.addEventListener('click', (e) => {
-                e.stopPropagation(); // Prevent the video click event from firing
-                myVideo.muted = !myVideo.muted;
-                updateVolumeIcon();
-            });
-
-            // Show overlay when video is paused
-            myVideo.addEventListener('pause', () => {
-                videoControlsOverlay.classList.remove('opacity-0');
-            });
-
-            // Hide overlay when video is playing
-            myVideo.addEventListener('play', () => {
+        // Hide overlay on mouse leave, if video is playing
+        const videoContainer = document.querySelector('.relative.group');
+        videoContainer.addEventListener('mouseleave', () => {
+            if (!myVideo.paused) {
                 videoControlsOverlay.classList.add('opacity-0');
-            });
-
-            // Hide overlay on mouse leave, if video is playing
-            const videoContainer = document.querySelector('.relative.group');
-            videoContainer.addEventListener('mouseleave', () => {
-                if (!myVideo.paused) {
-                    videoControlsOverlay.classList.add('opacity-0');
-                }
-            });
-
-            // Show overlay on mouse enter
-            videoContainer.addEventListener('mouseenter', () => {
-                videoControlsOverlay.classList.remove('opacity-0');
-            });
-
-            // Intersection Observer for video play/pause
-            const options = {
-                root: null, // viewport as the root
-                rootMargin: '0px',
-                threshold: 0.5 // 50% of the video must be visible
-            };
-
-            const handleVideoIntersection = (entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        myVideo.play();
-                    } else {
-                        myVideo.pause();
-                    }
-                });
-            };
-
-            const videoObserver = new IntersectionObserver(handleVideoIntersection, options);
-            videoObserver.observe(myVideo);
-            
-            // Application form logic
-            const form = document.querySelector('#application-form form');
-            if (form) {
-                form.addEventListener('submit', async function(event) {
-                    event.preventDefault();
-
-                    const formData = {
-                        name: document.getElementById('name').value,
-                        phone: document.getElementById('phone').value,
-                        company: document.getElementById('company').value,
-                        position: document.getElementById('position').value,
-                        service: document.getElementById('service').value,
-                        howHeard: document.getElementById('how-heard').value
-                    };
-
-                    if (!formData.name || !formData.phone || !formData.service) {
-                        alert('Пожалуйста, заполните обязательные поля: Имя, Телефон, Услуга.');
-                        return;
-                    }
-
-                    const submitButton = form.querySelector('button[type="submit"]');
-                    submitButton.disabled = true;
-                    submitButton.textContent = 'Отправляем...';
-
-                    try {
-                        // !!! ВАЖНО: Измените URL на путь к вашей Vercel Serverless Function
-                        const response = await fetch('/api/submit-form', { // <-- Изменено на /api/submit-form
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify(formData)
-                        });
-
-                        const result = await response.json();
-
-                        if (response.ok) {
-                            alert('Ваша заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.');
-                            form.reset();
-                        } else {
-                            alert('Произошла ошибка при отправке заявки: ' + (result.message || 'Неизвестная ошибка.'));
-                        }
-                    } catch (error) {
-                        console.error('Ошибка отправки формы:', error);
-                        alert('Ошибка сети или сервера. Пожалуйста, попробуйте еще раз.');
-                    } finally {
-                        submitButton.disabled = false;
-                        submitButton.textContent = 'Оставить заявку';
-                    }
-                });
             }
         });
-    </script>
+
+        // Show overlay on mouse enter
+        videoContainer.addEventListener('mouseenter', () => {
+            videoControlsOverlay.classList.remove('opacity-0');
+        });
+
+        // Intersection Observer for video play/pause
+        const options = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+
+        const handleVideoIntersection = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    myVideo.play();
+                } else {
+                    myVideo.pause();
+                }
+            });
+        };
+
+        const videoObserver = new IntersectionObserver(handleVideoIntersection, options);
+        videoObserver.observe(myVideo);
+        
+        // Application form logic
+        const form = document.querySelector('#application-form form');
+        if (form) {
+            form.addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const formData = {
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    company: document.getElementById('company').value,
+                    position: document.getElementById('position').value,
+                    service: document.getElementById('service').value,
+                    howHeard: document.getElementById('how-heard').value
+                };
+
+                if (!formData.name || !formData.phone || !formData.service) {
+                    alert('Пожалуйста, заполните обязательные поля: Имя, Телефон, Услуга.');
+                    return;
+                }
+
+                const submitButton = form.querySelector('button[type="submit"]');
+                submitButton.disabled = true;
+                submitButton.textContent = 'Отправляем...';
+
+                try {
+                    // !!! ВАЖНО: Измените URL на путь к вашей Vercel Serverless Function
+                    const response = await fetch('/api/submit-form', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        alert('Ваша заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.');
+                        form.reset();
+                    } else {
+                        alert('Произошла ошибка при отправке заявки: ' + (result.message || 'Неизвестная ошибка.'));
+                    }
+                } catch (error) {
+                    console.error('Ошибка отправки формы:', error);
+                    alert('Ошибка сети или сервера. Пожалуйста, попробуйте еще раз.');
+                } finally {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Оставить заявку';
+                }
+            });
+        }
+    });
+</script>
 </body>
 </html>
