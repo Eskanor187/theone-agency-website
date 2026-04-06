@@ -60,7 +60,7 @@
                 <li><a href="#main-video" class="text-white hover:text-secondary font-bold transition-colors duration-300">Видео</a></li>
                 <li><a href="#portfolio" class="text-white hover:text-secondary font-bold transition-colors duration-300">Портфолио</a></li>
                 <li><a href="#about" class="text-white hover:text-secondary font-bold transition-colors duration-300">О нас</a></li>
-                <li><a href="#testimonials" class="text-white hover:text-secondary font-bold transition-colors duration-300">Отзывы</a></li>
+                <li><a href="#contact" class="text-white hover:text-secondary font-bold transition-colors duration-300">Контакты</a></li>
             </ul>
             <a href="#contact" class="hidden md:block bg-secondary text-primary px-5 py-2 rounded-full font-bold hover:bg-yellow-400 transition-colors duration-300 shadow-sm">Связаться с нами</a>
             <button id="mobile-menu-button" class="md:hidden focus:outline-none">
@@ -72,7 +72,7 @@
             <a href="#main-video" class="block py-3 text-white hover:text-secondary font-bold">Видео</a>
             <a href="#portfolio" class="block py-3 text-white hover:text-secondary font-bold">Портфолио</a>
             <a href="#about" class="block py-3 text-white hover:text-secondary font-bold">О нас</a>
-            <a href="#testimonials" class="block py-3 text-white hover:text-secondary font-bold">Отзывы</a>
+            <a href="#contact" class="block py-3 text-white hover:text-secondary font-bold">Контакты</a>
             <a href="#contact" class="block mt-2 bg-secondary text-primary text-center font-bold px-4 py-2 rounded-full hover:bg-yellow-400">Связаться с нами</a>
         </div>
     </header>
@@ -449,7 +449,8 @@
         videoObserver.observe(myVideo);
         
         // Application form logic
-        const form = document.querySelector('#application-form form');
+        // ИСПРАВЛЕНО: Селектор изменен с '#application-form form' на '#contact form'
+        const form = document.querySelector('#contact form');
         if (form) {
             form.addEventListener('submit', async function(event) {
                 event.preventDefault();
