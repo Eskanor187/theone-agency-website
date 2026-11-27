@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The One — агентство интернет-маркетинга</title>
+<meta name="description" content="Агентство цифрового маркетинга The One, Ташкент: веб-разработка, SEO-продвижение, контекстная реклама, маркетинг и контент, дизайн.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/logos/logo_w.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --white: #ffffff;
+  --ink: #0d131f;
+  --grey: #f4f5f7;
+  --line: #e3e6ea;
+  --line-strong: #cfd4da;
+  --field: #858e9b;          /* 3.3:1 on white: input edges stay visible */
+  --field-hover: #5b6472;
+  --muted: #4b5563;          /* 7.6:1 on white, 6.9:1 on grey */
+  --placeholder: #6b7280;    /* 4.8:1 on white */
+  --yellow: #f5e41a;
+  --yellow-hover: #e9d812;
+  --red: #b42318;            /* 6.6:1 on white */
+  --red-bg: #fef3f2;
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-h: 72px;
+  --r-btn: 12px;
+  --r-card: 16px;
+  --r-media: 24px;
+  --shadow-card: 0 1px 2px rgba(13, 19, 31, .04), 0 10px 28px -14px rgba(13, 19, 31, .14);
+  --shadow-card-hover: 0 2px 4px rgba(13, 19, 31, .05), 0 22px 44px -20px rgba(13, 19, 31, .24);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(13, 19, 31, .08);
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-color: #b4bbc5 var(--grey);
+  accent-color: var(--yellow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+input, select, button { font: inherit; color: inherit; }
+input, select { caret-color: var(--ink); }
+::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+h2 {
+  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.012em;
+}
+p { text-wrap: pretty; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  padding: 12px 16px; border-radius: var(--r-btn);
+  background: var(--ink); color: var(--white); font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.container { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.section { padding-block: clamp(72px, 9vw, 120px); }
+.section--grey { background: var(--grey); }
+.section-head { max-width: 46rem; margin-bottom: clamp(32px, 4vw, 56px); }
+.section-head p { margin-top: 16px; font-size: 1.125rem; color: var(--muted); max-width: 60ch; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px;
+  border: 1.5px solid transparent; border-radius: var(--r-btn);
+  font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease);
+}
+.btn i { font-size: 1.15em; }
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--yellow); color: var(--ink);
+  box-shadow: inset 0 -1px 0 rgba(13, 19, 31, .14), 0 1px 2px rgba(13, 19, 31, .08);
+}
+.btn-primary:hover {
+  background: var(--yellow-hover);
+  box-shadow: inset 0 -1px 0 rgba(13, 19, 31, .14), 0 8px 18px -10px rgba(13, 19, 31, .4);
+}
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-secondary:hover { background: var(--ink); color: var(--white); }
+.btn-sm { min-height: 44px; padding: 0 18px; font-size: .9375rem; white-space: nowrap; }
+
+/* Header */
+#scroll-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 8px; pointer-events: none; }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.site-header.is-scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 24px -16px rgba(13, 19, 31, .24);
+}
+.header-inner { display: flex; align-items: center; gap: 16px; height: var(--header-h); }
+.brand { display: inline-flex; flex: none; border-radius: 8px; }
+.brand img { height: 40px; width: auto; aspect-ratio: 1.87; object-fit: cover; }
+
+.nav-desktop { display: none; }
+.nav-desktop ul { display: flex; gap: 4px; }
+.nav-desktop a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border-radius: 10px; font-size: .9375rem; font-weight: 500; color: var(--muted); text-decoration: none;
+  transition: color .15s var(--ease), background-color .15s var(--ease);
+}
+.nav-desktop a:hover { color: var(--ink); background: var(--grey); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-cta { display: none; }
+
+.lang { display: flex; align-items: center; gap: 2px; }
+.lang a, .lang span {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 8px;
+  border-radius: 10px; font-size: .875rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--muted); text-decoration: none;
+}
+.lang a:hover { color: var(--ink); background: var(--grey); }
+.lang [aria-current="true"] { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+#menu-button {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--white);
+  font-size: 1.125rem; cursor: pointer;
+  transition: border-color .15s var(--ease), background-color .15s var(--ease);
+}
+#menu-button:hover { border-color: var(--line-strong); background: var(--grey); }
+#menu-button[aria-expanded="true"] .icon-open,
+#menu-button[aria-expanded="false"] .icon-close { display: none; }
+
+#site-menu {
+  position: absolute; top: 100%; left: 0; right: 0;
+  padding: 4px 0 16px;
+  background: var(--white);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 20px 32px -24px rgba(13, 19, 31, .35);
+}
+#site-menu a {
+  display: flex; align-items: center; min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.125rem; font-weight: 500; text-decoration: none;
+}
+#site-menu li:last-child a { border-bottom: 0; }
+#site-menu a:hover { color: var(--muted); }
+
+@media (min-width: 640px) {
+  .header-cta { display: inline-flex; }
+}
+@media (min-width: 1080px) {
+  .nav-desktop { display: block; margin-inline: auto; }
+  .header-actions { margin-left: 0; gap: 12px; }
+  #menu-button, #site-menu { display: none !important; }
+}
+
+/* Hero */
+.hero { padding-block: clamp(40px, 5vw, 72px); }
+.hero-grid { display: grid; gap: 40px; align-items: center; }
+.hl {
+  white-space: nowrap;
+  background: linear-gradient(180deg, transparent 36%, var(--yellow) 36%, var(--yellow) 86%, transparent 86%);
+  padding-inline: .06em; margin-inline: -.06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hero-positioning {
+  margin-top: 24px; max-width: 36rem;
+  font-size: clamp(1.125rem, 1rem + .5vw, 1.3125rem); font-weight: 500; line-height: 1.45;
+}
+.hero-lead { margin-top: 16px; max-width: 56ch; font-size: 1.0625rem; color: var(--muted); }
+.hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-media {
+  aspect-ratio: 4 / 3; border-radius: var(--r-media); overflow: hidden;
+  background: #07090d;
+  box-shadow: 0 32px 64px -36px rgba(13, 19, 31, .55);
+}
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+  .hero-lead { font-size: 1.125rem; }
+  .hero-media { aspect-ratio: 1.15; }
+}
+@media (max-width: 479px) {
+  .hero-actions .btn { flex: 1 1 100%; }
+}
+
+/* Client logo strip */
+.logo-strip { border-top: 1px solid var(--line); padding-block: 28px; }
+.strip-inner { display: flex; flex-direction: column; gap: 16px; }
+.strip-inner > p { flex: none; font-size: .9375rem; font-weight: 500; color: var(--muted); }
+.logo-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.logo-tile { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #000; }
+/* logos sit in the middle 30-71% of a black square: crop the padding */
+.logo-tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); }
+@media (min-width: 720px) {
+  .logo-row { grid-template-columns: repeat(10, 1fr); }
+}
+@media (min-width: 1024px) {
+  .strip-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+  .logo-row { display: flex; gap: 16px; }
+  .logo-tile { width: clamp(56px, 5vw, 72px); }
+}
+
+/* Services */
+.services-grid { display: grid; gap: 20px; }
+.service {
+  position: relative; display: flex; flex-direction: column; min-height: 232px;
+  padding: 28px 28px 20px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.service:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); border-color: var(--line-strong); }
+.service h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.4375rem); }
+.service p { margin-top: 10px; margin-bottom: 28px; max-width: 40ch; color: var(--muted); }
+.service-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.service-link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  font-weight: 700; text-decoration: none; color: var(--ink);
+}
+.service-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
+.service-link i { font-size: .9em; transition: transform .25s var(--ease); }
+.service:hover .service-link i { transform: translateX(4px); }
+@supports selector(:has(*)) {
+  .service-link:focus-visible { outline: none; }
+  .service:has(.service-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
+@media (min-width: 640px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(6, 1fr); gap: 24px; }
+  .service { grid-column: span 2; padding: 32px 32px 22px; }
+  .service:nth-child(n+4) { grid-column: span 3; }
+}
+
+/* Benefits */
+.benefits-grid { display: grid; gap: 40px; }
+.benefits-grid .section-head { margin-bottom: 0; }
+.benefit-list { display: grid; gap: 40px 48px; }
+.benefit-list li { position: relative; padding-top: 28px; border-top: 1px solid var(--line); }
+.benefit-list li::before {
+  content: ""; position: absolute; top: -2px; left: 0;
+  width: 48px; height: 3px; border-radius: 2px; background: var(--yellow);
+}
+.benefit-list p { margin-top: 10px; color: var(--muted); }
+@media (min-width: 640px) {
+  .benefit-list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .benefits-grid { grid-template-columns: 4fr 8fr; gap: 64px; }
+}
+
+/* Clients */
+.clients-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+.client-logo {
+  display: block; aspect-ratio: 4 / 3; border-radius: var(--r-card); overflow: hidden; background: #000;
+}
+.client-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); }
+.client-name { display: block; margin-top: 12px; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
+@media (min-width: 720px) {
+  .clients-grid { grid-template-columns: repeat(5, 1fr); gap: 36px 20px; }
+}
+
+/* Showreel */
+.video-frame {
+  position: relative; aspect-ratio: 16 / 9;
+  border-radius: var(--r-media); overflow: hidden; background: var(--ink); color: var(--white);
+  box-shadow: 0 32px 64px -36px rgba(13, 19, 31, .55);
+}
+#showreel { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.video-controls {
+  position: absolute; left: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px);
+  display: flex; gap: 10px;
+}
+.video-controls button {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 0; border-radius: 14px; font-size: 1.125rem; cursor: pointer;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .6);
+  transition: background-color .15s var(--ease);
+}
+.video-controls button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+#video-toggle { background: var(--yellow); color: var(--ink); }
+#video-toggle:hover { background: var(--yellow-hover); }
+#video-toggle .icon-play { margin-left: 2px; }
+#video-mute { background: var(--white); color: var(--ink); }
+#video-mute:hover { background: var(--grey); }
+#video-toggle[data-state="playing"] .icon-play,
+#video-toggle[data-state="paused"] .icon-pause,
+#video-mute[aria-pressed="true"] .icon-sound,
+#video-mute[aria-pressed="false"] .icon-muted { display: none; }
+@media (max-width: 639px) {
+  .video-frame { border-radius: var(--r-card); }
+  .video-controls button { width: 44px; height: 44px; font-size: 1rem; border-radius: 12px; }
+}
+
+/* About */
+.about-grid { display: grid; gap: 40px; align-items: center; }
+.portrait { position: relative; }
+.portrait img { width: 100%; aspect-ratio: 912 / 760; object-fit: cover; border-radius: var(--r-media); }
+.portrait figcaption {
+  position: absolute; left: 16px; bottom: 16px;
+  display: flex; flex-direction: column;
+  padding: 12px 16px; border-radius: var(--r-btn);
+  background: var(--white); box-shadow: 0 10px 28px -14px rgba(13, 19, 31, .35);
+}
+.person-name { font-weight: 700; line-height: 1.35; }
+.person-role { font-size: .9375rem; color: var(--muted); line-height: 1.35; }
+.about-text p { margin-top: 16px; max-width: 65ch; color: var(--muted); }
+.about-text .about-lead { margin-top: 24px; font-size: 1.1875rem; line-height: 1.55; color: var(--ink); }
+.about-text .btn { margin-top: 32px; }
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: 5fr 7fr; gap: 72px; }
+}
+
+/* Contact */
+.contact-grid { display: grid; gap: 48px; }
+.contact-info > p { margin-top: 16px; max-width: 46ch; font-size: 1.125rem; color: var(--muted); }
+.contact-list { margin-top: 36px; display: grid; gap: 20px; }
+.contact-list li { display: flex; gap: 16px; align-items: flex-start; }
+.ci-icon {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: var(--r-btn); background: var(--grey); color: var(--ink);
+}
+.ci-label { font-size: .875rem; font-weight: 500; color: var(--muted); line-height: 1.4; }
+.ci-links a {
+  display: flex; align-items: center; min-height: 44px; width: fit-content;
+  font-size: 1.125rem; font-weight: 500; text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.ci-links a:hover { text-decoration: underline; }
+.contact-social { margin-top: 28px; }
+.contact-social .socials { margin-top: 10px; }
+.contact-info > .btn { margin-top: 32px; }
+
+.socials { display: flex; gap: 10px; }
+.socials a {
+  display: inline-grid; place-items: center; width: 48px; height: 48px;
+  border: 1px solid var(--line); border-radius: var(--r-btn);
+  color: var(--ink); font-size: 1.25rem; text-decoration: none;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.socials a:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+.form-card {
+  position: relative;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--white); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(13, 19, 31, .04), 0 28px 56px -32px rgba(13, 19, 31, .3);
+}
+.form-card h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+#lead-form { margin-top: 24px; display: grid; gap: 20px; }
+.form-row { display: grid; gap: 20px; }
+.field label { display: block; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; line-height: 1.4; }
+.field label span { font-weight: 400; color: var(--muted); }
+.field input, .field select {
+  width: 100%; height: 52px; padding: 0 16px;
+  border: 1px solid var(--field); border-radius: var(--r-btn);
+  background: var(--white); color: var(--ink); font-size: 1.0625rem;
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.field input:hover, .field select:hover, .phone-field:hover { border-color: var(--field-hover); }
+.field input:focus, .field select:focus, .phone-field:focus-within {
+  outline: none; border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), 0 0 0 5px rgba(245, 228, 26, .75);
+}
+::placeholder { color: var(--placeholder); opacity: 1; }
+#service {
+  -webkit-appearance: none; appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230d131f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+#service:invalid { color: var(--placeholder); }
+#service option { color: var(--ink); }
+
+.phone-field {
+  display: flex; height: 52px; overflow: hidden;
+  border: 1px solid var(--field); border-radius: var(--r-btn); background: var(--white);
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+#phone-prefix {
+  display: flex; align-items: center; padding: 0 14px;
+  background: var(--grey); border-right: 1px solid var(--line);
+  font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.phone-field input { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0; font-variant-numeric: tabular-nums; }
+.phone-field input:focus { outline: none; box-shadow: none; }
+
+.field input[aria-invalid="true"], .field select[aria-invalid="true"], .phone-field:has([aria-invalid="true"]) {
+  border-color: var(--red); box-shadow: 0 0 0 1px var(--red);
+}
+.field input[aria-invalid="true"]:focus, .field select[aria-invalid="true"]:focus, .phone-field:has([aria-invalid="true"]):focus-within {
+  border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 0 0 5px rgba(180, 35, 24, .16);
+}
+.phone-field input[aria-invalid="true"], .phone-field input[aria-invalid="true"]:focus { box-shadow: none; }
+.field-error { margin-top: 8px; font-size: .9375rem; font-weight: 500; line-height: 1.4; color: var(--red); }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-note { font-size: .875rem; line-height: 1.5; color: var(--muted); }
+#lead-form button[type="submit"] { width: 100%; min-height: 56px; font-size: 1.0625rem; }
+#lead-form button[type="submit"]:disabled { opacity: .6; cursor: progress; transform: none; }
+#form-success {
+  padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--grey);
+}
+#form-success:focus { outline: none; }
+#form-success p:first-child { font-weight: 700; }
+#form-success p + p { margin-top: 4px; color: var(--muted); }
+#form-success a { color: var(--ink); font-weight: 500; text-decoration: underline; }
+#form-error {
+  padding: 14px 18px; border-radius: var(--r-btn);
+  background: var(--red-bg); color: var(--red); font-size: .9375rem; font-weight: 500;
+}
+@media (min-width: 560px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .contact-grid { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+}
+
+/* Footer */
+.site-footer { padding-block: 56px 32px; background: var(--ink); color: rgba(255, 255, 255, .72); }
+.site-footer :focus-visible { outline-color: var(--yellow); }
+.footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+.footer-top .brand img { height: 48px; }
+.footer-nav ul { display: flex; flex-wrap: wrap; gap: 4px; margin-inline: -12px; }
+.footer-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; font-size: .9375rem; font-weight: 500;
+  color: rgba(255, 255, 255, .72); text-decoration: none;
+  transition: color .15s var(--ease), background-color .15s var(--ease);
+}
+.footer-nav a:hover { color: var(--white); background: rgba(255, 255, 255, .07); }
+.site-footer .socials a { border-color: rgba(255, 255, 255, .18); color: var(--white); }
+.site-footer .socials a:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.footer-bottom {
+  margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: .875rem;
+}
+
+/* Phones: slim Telegram bar */
+.mobile-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  background: var(--white); border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px -18px rgba(13, 19, 31, .3);
+}
+.mobile-bar .btn { width: 100%; min-height: 48px; }
+@media (min-width: 640px) {
+  .mobile-bar { display: none; }
+}
+/* The bar already carries Telegram on phones; avoid two identical buttons in the first screen */
+@media (max-width: 639px) {
+  .hero-actions .btn-primary { display: none; }
+}
+@media (max-width: 639px) {
+  :root { --header-h: 64px; }
+  body { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
+  .brand img { height: 36px; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .service:hover, .btn:active, .service:hover .service-link i { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<div id="scroll-sentinel" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top"><img src="assets/logos/logo.png" alt="The One"></a>
+
+    <nav class="nav-desktop" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#clients">Клиенты</a></li>
+        <li><a href="#showreel-section">Видео</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <ul class="lang" aria-label="Язык сайта">
+        <li><span aria-current="true">RU</span></li>
+        <li hidden><a href="uz.html" hreflang="uz" lang="uz">UZ</a></li>
+        <li hidden><a href="en.html" hreflang="en" lang="en">EN</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm header-cta" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+      <button id="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Меню"><i class="fa-solid fa-bars icon-open" aria-hidden="true"></i><i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <nav id="site-menu" hidden aria-label="Меню">
+    <ul class="container">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#clients">Клиенты</a></li>
+      <li><a href="#showreel-section">Видео</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Всё для маркетинга <span class="hl">в одном месте</span></h1>
+        <p class="hero-positioning">Сайт, SEO, реклама, контент и дизайн — одна команда, один контакт.</p>
+        <p class="hero-lead">Мы — агентство цифрового маркетинга, ориентированное на результат. Наши услуги: веб-разработка, SEO-продвижение, контекстная реклама (PPC), маркетинг и контент, дизайн.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+          <a class="btn btn-secondary" href="#contact">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/logos/background.jpg" alt="Визитная карточка The One в руке" width="1280" height="848" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <div class="logo-strip">
+    <div class="container strip-inner">
+      <p id="strip-label">Среди наших клиентов</p>
+      <ul class="logo-row" aria-labelledby="strip-label">
+        <li class="logo-tile"><img src="assets/logos/client1.png" alt="Hermose" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client2.png" alt="DollarsMarkets" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client3.png" alt="Grand Asia Travel &amp; Consulting" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client4.png" alt="Yasmin Gift Shop" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client5.png" alt="Kafolat Visa" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client6.png" alt="Dietolog Tursunboeva" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client7.png" alt="Primus" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client8.png" alt="AN Accessories" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client9.png" alt="Caspian Coast" width="1080" height="1080" loading="lazy"></li>
+        <li class="logo-tile"><img src="assets/logos/client10.png" alt="Blok Repetitor" width="1080" height="1080" loading="lazy"></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section section--grey" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="services-title">Услуги</h2>
+        <p>Пять направлений — одна команда и один контакт.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service" id="web">
+          <h3>Веб-разработка</h3>
+          <p>Сайты и лендинги для вашего бизнеса.</p>
+          <div class="service-foot"><a class="service-link" href="#contact" data-service="web-dev">Оставить заявку<span class="sr-only">: веб-разработка</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </article>
+        <article class="service" id="seo">
+          <h3>SEO-продвижение</h3>
+          <p>Чтобы вас находили в поиске.</p>
+          <div class="service-foot"><a class="service-link" href="#contact" data-service="seo">Оставить заявку<span class="sr-only">: SEO-продвижение</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </article>
+        <article class="service" id="ppc">
+          <h3>Контекстная реклама (PPC)</h3>
+          <p>Реклама для тех, кто уже ищет ваш товар или услугу.</p>
+          <div class="service-foot"><a class="service-link" href="#contact" data-service="ppc">Оставить заявку<span class="sr-only">: контекстная реклама</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </article>
+        <article class="service" id="marketing">
+          <h3>Маркетинг и контент</h3>
+          <p>Стратегия, тексты и контент для ваших каналов.</p>
+          <div class="service-foot"><a class="service-link" href="#contact" data-service="marketing">Оставить заявку<span class="sr-only">: маркетинг и контент</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </article>
+        <article class="service" id="design">
+          <h3>Дизайн</h3>
+          <p>Визуальный стиль и материалы для вашего бренда.</p>
+          <div class="service-foot"><a class="service-link" href="#contact" data-service="design">Оставить заявку<span class="sr-only">: дизайн</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits" aria-labelledby="benefits-title">
+    <div class="container benefits-grid">
+      <div class="section-head">
+        <h2 id="benefits-title">Что вы получите, работая с нами</h2>
+        <p>Мы предлагаем не просто услуги, а комплексные решения, нацеленные на ваш успех.</p>
+      </div>
+      <ul class="benefit-list">
+        <li>
+          <h3>Персонализированные решения</h3>
+          <p>Мы глубоко анализируем ваши уникальные потребности и разрабатываем стратегии, идеально подходящие именно вашему бизнесу.</p>
+        </li>
+        <li>
+          <h3>Стратегии, проверенные данными</h3>
+          <p>Наши подходы базируются на актуальных исследованиях, аналитике и последних тенденциях рынка для максимальной эффективности.</p>
+        </li>
+        <li>
+          <h3>Команда опытных экспертов</h3>
+          <p>С вами будет работать сплочённый коллектив профессионалов, досконально знающих своё дело в цифровом маркетинге.</p>
+        </li>
+        <li>
+          <h3>Измеримый рост</h3>
+          <p>Мы ориентированы на конкретные, прозрачные результаты, которые вы сможете отслеживать и оценивать в режиме реального времени.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--grey" id="clients" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="clients-title">Нам доверяют</h2>
+        <p>Мы гордимся работой с этими компаниями.</p>
+      </div>
+      <ul class="clients-grid">
+        <li><span class="client-logo"><img src="assets/logos/client1.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Hermose</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client2.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">DollarsMarkets</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client3.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Grand Asia Travel &amp; Consulting</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client4.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Yasmin Gift Shop</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client5.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Kafolat Visa</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client6.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Dietolog Tursunboeva</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client7.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Primus</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client8.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">AN Accessories</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client9.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Caspian Coast</span></li>
+        <li><span class="client-logo"><img src="assets/logos/client10.png" alt="" width="1080" height="1080" loading="lazy"></span><span class="client-name">Blok Repetitor</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="showreel-section" aria-labelledby="showreel-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="showreel-title">Посмотрите, как мы работаем</h2>
+      </div>
+      <div class="video-frame">
+        <video id="showreel" muted loop playsinline preload="metadata"><source src="assets/videos/video.mp4" type="video/mp4">Ваш браузер не может воспроизвести это видео.</video>
+        <div class="video-controls">
+          <button id="video-toggle" type="button" data-state="paused" aria-label="Воспроизвести видео"><i class="fa-solid fa-play icon-play" aria-hidden="true"></i><i class="fa-solid fa-pause icon-pause" aria-hidden="true"></i></button>
+          <button id="video-mute" type="button" aria-pressed="true" aria-label="Включить звук"><i class="fa-solid fa-volume-xmark icon-muted" aria-hidden="true"></i><i class="fa-solid fa-volume-high icon-sound" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grey" id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <figure class="portrait">
+        <img src="assets/logos/Basliq.JPG" alt="Dauletbay Joldasbaev, руководитель The One" width="912" height="760" loading="lazy">
+        <figcaption><span class="person-name">Dauletbay Joldasbaev</span><span class="person-role">Руководитель The One</span></figcaption>
+      </figure>
+      <div class="about-text">
+        <h2 id="about-title">Мы — архитекторы цифрового роста</h2>
+        <p class="about-lead">Агентство The One — это ваш надёжный партнёр в мире цифрового маркетинга, который помогает брендам и бизнесам находить свои уникальные решения и достигать успеха.</p>
+        <p>Ваш успех — это наш успех, и мы стремимся понять ваши уникальные цели, чтобы разработать индивидуальную и эффективную стратегию.</p>
+        <a class="btn btn-primary" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2 id="contact-title">Свяжитесь с нами</h2>
+        <p>Мы всегда готовы ответить на ваши вопросы и помочь с вашими проектами. Заполните форму или свяжитесь с нами напрямую.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="ci-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+            <div class="ci-links">
+              <p class="ci-label">Телефон</p>
+              <a href="tel:+998913810335">+998 (91) 381-03-35</a>
+              <a href="tel:+998934897393">+998 (93) 489-73-93</a>
+            </div>
+          </li>
+          <li>
+            <span class="ci-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+            <div class="ci-links">
+              <p class="ci-label">Почта</p>
+              <a href="mailto:theonegroupuz@gmail.com">theonegroupuz@gmail.com</a>
+            </div>
+          </li>
+        </ul>
+        <div class="contact-social">
+          <p class="ci-label">Мы в соцсетях</p>
+          <ul class="socials">
+            <li><a href="https://www.youtube.com/@theoneuz" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/theoneuz_group/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://t.me/dauletbay_joldasbaev" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+      </div>
+
+      <div class="form-card">
+        <h3 id="form-title">Оставьте заявку</h3>
+        <form id="lead-form" action="/api/submit-form" method="post" novalidate aria-labelledby="form-title">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error">
+              <p id="name-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <div class="phone-field"><span id="phone-prefix">+998</span>
+                <input type="tel" id="phone" name="phone" placeholder="91 123 45 67" required maxlength="20" inputmode="tel" autocomplete="tel-national" aria-describedby="phone-prefix phone-error"></div>
+              <p id="phone-error" class="field-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="company">Название компании <span>(необязательно)</span></label>
+              <input type="text" id="company" name="company" maxlength="100" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="position">Должность <span>(необязательно)</span></label>
+              <input type="text" id="position" name="position" maxlength="100" autocomplete="organization-title">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="service">Какая услуга вас интересует?</label>
+            <select id="service" name="service" required aria-describedby="service-error">
+              <option value="" disabled selected hidden>Выберите услугу</option>
+              <option value="web-dev">Веб-разработка</option>
+              <option value="seo">SEO-продвижение</option>
+              <option value="ppc">Контекстная реклама (PPC)</option>
+              <option value="marketing">Маркетинг и контент</option>
+              <option value="design">Дизайн</option>
+            </select>
+            <p id="service-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="how-heard">Откуда вы узнали о The One? <span>(необязательно)</span></label>
+            <input type="text" id="how-heard" name="howHeard" maxlength="200">
+          </div>
+
+          <!-- Honeypot: off-screen for people; spam bots fill it and the server drops the lead -->
+          <div class="hp" aria-hidden="true"><label for="website">Не заполняйте это поле</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+          <p class="form-note">Нажав на кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          <button type="submit" class="btn btn-primary">Оставить заявку</button>
+
+          <div id="form-success" role="status" tabindex="-1" hidden><p>Заявка отправлена.</p><p>Мы свяжемся с вами в ближайшее время. Если удобнее, напишите нам в <a href="https://t.me/dauletbay_joldasbaev">Telegram</a>.</p></div>
+          <p id="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="#top"><img src="assets/logos/logo1.png" alt="The One"></a>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#clients">Клиенты</a></li>
+          <li><a href="#showreel-section">Видео</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <ul class="socials">
+        <li><a href="https://www.youtube.com/@theoneuz" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.instagram.com/theoneuz_group/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://t.me/dauletbay_joldasbaev" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2022–<span id="year">2026</span> The One. Все права защищены.</p>
+      <p>Ташкент, Узбекистан</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-primary" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+</div>
+
+<script>
+  // Header gains a hairline and shadow once the page leaves the very top
+  (() => {
+    const header = document.querySelector('.site-header');
+    const sentinel = document.getElementById('scroll-sentinel');
+    if (!header || !sentinel || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting)).observe(sentinel);
+  })();
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

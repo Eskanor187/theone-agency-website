@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TheOne - Агентство интернет-маркетинга</title>
+    <title>The One — агентство интернет-маркетинга</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,18 +34,21 @@
         .aspect-h-9 { position: relative; height: 0; }
         .aspect-w-16 .aspect-h-9 > iframe { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
         
-        /* Animation for the blob effect */
-        @keyframes blob {
-            0% { transform: scale(1) translate(0, 0); }
-            33% { transform: scale(1.1) translate(30px, -50px); }
-            66% { transform: scale(0.9) translate(-20px, 20px); }
-            100% { transform: scale(1) translate(0, 0); }
+        /* The "t/1" mark from the logo (logo_w.png), filled with the brand yellow */
+        .brand-mark {
+            background-color: #f5e41a;
+            -webkit-mask: url(assets/logos/logo_w.png) center / contain no-repeat;
+            mask: url(assets/logos/logo_w.png) center / contain no-repeat;
         }
-        .animate-blob {
-            animation: blob 7s infinite cubic-bezier(0.7, 0, 0.3, 1);
-        }
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
+        ::selection { background: #f5e41a; color: #0d131f; }
+        input, select { caret-color: #f5e41a; }
+
+        /* Keep anchor jumps and focused form fields clear of the 112px sticky header */
+        html { scroll-padding-top: 8rem; }
+
+        /* Form: an unchosen service stays placeholder-grey; flagged fields get a red edge */
+        #service:invalid { color: #9ca3af; }
+        #contact [aria-invalid="true"], #contact .phone-field:has([aria-invalid="true"]) { border-color: #f87171; }
     </style>
 </head>
 <body class="bg-dark-bg font-sans text-white">
@@ -53,24 +56,24 @@
     <header class="bg-dark-bg/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#" class="h-20">
-                <img src="assets/logos/logo1.png" alt="the one logo" class="h-full">
+                <img src="assets/logos/logo1.png" alt="The One" class="h-full">
             </a>
             <ul class="hidden md:flex items-center space-x-8">
-                <li><a href="#benefits" class="text-white hover:text-secondary font-bold transition-colors duration-300">Услуги</a></li>
+                <li><a href="#benefits" class="text-white hover:text-secondary font-bold transition-colors duration-300">Преимущества</a></li>
                 <li><a href="#main-video" class="text-white hover:text-secondary font-bold transition-colors duration-300">Видео</a></li>
-                <li><a href="#portfolio" class="text-white hover:text-secondary font-bold transition-colors duration-300">Портфолио</a></li>
+                <li><a href="#portfolio" class="text-white hover:text-secondary font-bold transition-colors duration-300">Клиенты</a></li>
                 <li><a href="#about" class="text-white hover:text-secondary font-bold transition-colors duration-300">О нас</a></li>
                 <li><a href="#contact" class="text-white hover:text-secondary font-bold transition-colors duration-300">Контакты</a></li>
             </ul>
             <a href="#contact" class="hidden md:block bg-secondary text-primary px-5 py-2 rounded-full font-bold hover:bg-yellow-400 transition-colors duration-300 shadow-sm">Связаться с нами</a>
-            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+            <button id="mobile-menu-button" aria-label="Меню" aria-controls="mobile-menu" class="md:hidden focus:outline-none">
                 <i class="fas fa-bars text-2xl text-white"></i>
             </button>
         </nav>
         <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 border-t border-gray-700">
-            <a href="#benefits" class="block py-3 text-white hover:text-secondary font-bold">Услуги</a>
+            <a href="#benefits" class="block py-3 text-white hover:text-secondary font-bold">Преимущества</a>
             <a href="#main-video" class="block py-3 text-white hover:text-secondary font-bold">Видео</a>
-            <a href="#portfolio" class="block py-3 text-white hover:text-secondary font-bold">Портфолио</a>
+            <a href="#portfolio" class="block py-3 text-white hover:text-secondary font-bold">Клиенты</a>
             <a href="#about" class="block py-3 text-white hover:text-secondary font-bold">О нас</a>
             <a href="#contact" class="block py-3 text-white hover:text-secondary font-bold">Контакты</a>
             <a href="#contact" class="block mt-2 bg-secondary text-primary text-center font-bold px-4 py-2 rounded-full hover:bg-yellow-400">Связаться с нами</a>
@@ -79,64 +82,40 @@
 
     <main>
         <section class="bg-dark-bg py-20 md:py-32">
-            <div class="container mx-auto px-6 text-center">
-                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 text-white tracking-tight">Усильте цифровое присутствие вашего бренда</h1>
-                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Мы — агентство цифрового маркетинга, ориентированное на результат. Специализируемся на SEO, PPC и контент-стратегии для достижения звёздного роста.</p>
-                <a href="#contact" class="bg-secondary text-dark-bg font-bold py-4 px-6 md:px-10 rounded-full hover:bg-yellow-400 transition-all duration-300 text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">Связаться с нами</a>
+            <div class="container mx-auto px-6">
+                <h1 class="max-w-5xl text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-8xl font-extrabold text-white tracking-tight [text-wrap:balance]">Усильте <span class="text-secondary">цифровое присутствие</span> вашего бренда</h1>
+                <p class="mt-8 max-w-2xl text-lg md:text-xl text-gray-300">Мы — агентство цифрового маркетинга, ориентированное на результат. Наши услуги: веб-разработка, SEO-продвижение, контекстная реклама (PPC), маркетинг и контент, дизайн.</p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="https://t.me/dauletbay_joldasbaev" class="inline-flex items-center justify-center gap-3 bg-secondary text-dark-bg font-bold py-4 px-8 rounded-full hover:bg-yellow-400 transition-colors duration-300 text-lg">
+                        <i class="fab fa-telegram-plane text-xl" aria-hidden="true"></i>Написать в Telegram
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center border-2 border-white/30 text-white font-bold py-4 px-8 rounded-full hover:border-secondary hover:text-secondary transition-colors duration-300 text-lg">Оставить заявку</a>
+                </div>
             </div>
         </section>
 
         <section id="benefits" class="py-20 md:py-32 bg-dark-primary text-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4">
-                        Что вы получите, работая с нами:
-                    </h2>
-                    <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
-                        Мы предлагаем не просто услуги, а комплексные решения, нацеленные на ваш успех.
-                        Оцените преимущества партнерства с нами:
-                    </p>
+            <div class="container mx-auto px-6 grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+                <div class="lg:sticky lg:top-36 lg:self-start">
+                    <h2 class="text-4xl md:text-5xl font-extrabold leading-[1.05] tracking-tight [text-wrap:balance]">Что вы получите, работая с нами</h2>
+                    <p class="mt-6 max-w-md text-lg md:text-xl text-gray-300">Мы предлагаем не просто услуги, а комплексные решения, нацеленные на ваш успех.</p>
                 </div>
-        
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-                    <div class="bg-dark-bg rounded-xl p-8 text-center shadow-lg transform hover:scale-105 transition-transform duration-300 border border-transparent hover:border-secondary">
-                        <div class="text-secondary mb-4">
-                            <i class="fas fa-handshake text-5xl"></i>
-                        </div>
-                        <h3 class="text-xl md:text-2xl font-bold mb-3 break-words">Персонализированные решения</h3>
-                        <p class="text-gray-300 text-sm md:text-base break-words">
-                            Мы глубоко анализируем ваши уникальные потребности и разрабатываем стратегии, идеально подходящие именно вашему бизнесу.
-                        </p>
+                <div class="divide-y divide-white/10 border-y border-white/10">
+                    <div class="py-8">
+                        <h3 class="text-2xl md:text-3xl font-extrabold">Персонализированные решения</h3>
+                        <p class="mt-3 max-w-xl text-gray-300 md:text-lg">Мы глубоко анализируем ваши уникальные потребности и разрабатываем стратегии, идеально подходящие именно вашему бизнесу.</p>
                     </div>
-        
-                    <div class="bg-dark-bg rounded-xl p-8 text-center shadow-lg transform hover:scale-105 transition-transform duration-300 border border-transparent hover:border-secondary">
-                        <div class="text-secondary mb-4">
-                            <i class="fas fa-chart-line text-5xl"></i>
-                        </div>
-                        <h3 class="text-xl md:text-2xl font-bold mb-3 break-words">Стратегии проверенные данными</h3>
-                        <p class="text-gray-300 text-sm md:text-base break-words">
-                            Наши подходы базируются на актуальных исследованиях, аналитике и последних тенденциях рынка для максимальной эффективности.
-                        </p>
+                    <div class="py-8">
+                        <h3 class="text-2xl md:text-3xl font-extrabold">Стратегии, проверенные данными</h3>
+                        <p class="mt-3 max-w-xl text-gray-300 md:text-lg">Наши подходы базируются на актуальных исследованиях, аналитике и последних тенденциях рынка для максимальной эффективности.</p>
                     </div>
-        
-                    <div class="bg-dark-bg rounded-xl p-8 text-center shadow-lg transform hover:scale-105 transition-transform duration-300 border border-transparent hover:border-secondary">
-                        <div class="text-secondary mb-4">
-                            <i class="fas fa-users-cog text-5xl"></i>
-                        </div>
-                        <h3 class="text-xl md:text-2xl font-bold mb-3 break-words">Команда опытных экспертов</h3>
-                        <p class="text-gray-300 text-sm md:text-base break-words">
-                            С вами будет работать сплоченный коллектив профессионалов, досконально знающих свое дело в мире digital маркетинга.
-                        </p>
+                    <div class="py-8">
+                        <h3 class="text-2xl md:text-3xl font-extrabold">Команда опытных экспертов</h3>
+                        <p class="mt-3 max-w-xl text-gray-300 md:text-lg">С вами будет работать сплочённый коллектив профессионалов, досконально знающих своё дело в цифровом маркетинге.</p>
                     </div>
-        
-                    <div class="bg-dark-bg rounded-xl p-8 text-center shadow-lg transform hover:scale-105 transition-transform duration-300 border border-transparent hover:border-secondary">
-                        <div class="text-secondary mb-4">
-                            <i class="fas fa-trophy text-5xl"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 break-words">Гарантированный измеримый рост</h3>
-                        <p class="text-gray-300 text-sm md:text-base break-words">
-                            Мы ориентированы на конкретные, прозрачные результаты, которые вы сможете отслеживать и оценивать в режиме реального времени.
-                        </p>
+                    <div class="py-8">
+                        <h3 class="text-2xl md:text-3xl font-extrabold">Измеримый рост</h3>
+                        <p class="mt-3 max-w-xl text-gray-300 md:text-lg">Мы ориентированы на конкретные, прозрачные результаты, которые вы сможете отслеживать и оценивать в режиме реального времени.</p>
                     </div>
                 </div>
             </div>
@@ -150,13 +129,13 @@
                 <div class="relative pt-[56.25%] w-full rounded-lg overflow-hidden shadow-xl group cursor-pointer">
                     <video id="myVideo" autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover">
                         <source src="assets/videos/video.mp4" type="video/mp4">
-                        Ваш браузер не поддерживает тег video.
+                        Ваш браузер не может воспроизвести это видео.
                     </video>
                     <div id="videoControlsOverlay" class="absolute inset-0 bg-black/50 flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <button id="playPauseButton" class="text-white text-4xl p-4 rounded-full bg-secondary/80 hover:bg-secondary transition-colors duration-300">
+                        <button id="playPauseButton" aria-label="Поставить видео на паузу" class="text-white text-4xl p-4 rounded-full bg-secondary/80 hover:bg-secondary transition-colors duration-300">
                             <i id="playPauseIcon" class="fas fa-pause"></i>
                         </button>
-                        <button id="muteToggleButton" class="absolute top-4 right-4 text-white text-2xl p-2 rounded-full bg-black/30 hover:bg-black/50 transition-colors duration-300">
+                        <button id="muteToggleButton" aria-label="Включить звук" class="absolute top-4 right-4 text-white text-2xl p-2 rounded-full bg-black/30 hover:bg-black/50 transition-colors duration-300">
                             <i id="volumeIcon" class="fas fa-volume-mute"></i>
                         </button>
                     </div>
@@ -164,42 +143,43 @@
             </div>
         </section>
         
-        <section id="portfolio" class="py-20 md:py-32 bg-dark-primary text-white relative overflow-hidden">
-            <div class="absolute inset-0 z-0 opacity-10">
-                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <defs>
-                        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                            <path d="M 10 0 L 0 0 L 0 10" fill="none" stroke="currentColor" stroke-width="0.1" />
-                        </pattern>
-                    </defs>
-                    <rect width="100" height="100" fill="url(#grid)" />
-                </svg>
-            </div>
-
-            <div class="container mx-auto px-6 relative z-10">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4">Нам доверяют лучшие бренды</h2>
-                    <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">Мы гордимся сотрудничеством с лидерами отрасли, помогая им достигать новых высот.</p>
+        <section id="portfolio" class="py-20 md:py-28 bg-secondary text-dark-bg">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 md:mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <h2 class="text-5xl md:text-7xl font-extrabold leading-none tracking-tight">Нам доверяют</h2>
+                    <p class="max-w-sm text-lg md:text-xl font-bold">Мы гордимся работой с этими компаниями.</p>
                 </div>
-                
-                <div id="client-logos" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-8 md:gap-12 justify-items-center items-center py-8 px-4 md:px-8 bg-dark-bg/50 rounded-xl shadow-2xl backdrop-blur-sm">
-                    <div class="flex flex-col justify-center items-center text-center"> <img src="assets/logos/client1.png" alt="Логотип клиента A" class="h-20 md:h-28 lg:h-36 grayscale opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer mb-2"> </div>
-                    <div class="flex flex-col justify-center items-center text-center"> <img src="assets/logos/client7.png" alt="Логотип клиента G" class="h-20 md:h-28 lg:h-36 grayscale opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer mb-2"> </div>
-                    <div class="flex flex-col justify-center items-center text-center"> <img src="assets/logos/client8.png" alt="Логотип клиента H" class="h-20 md:h-28 lg:h-36 grayscale opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer mb-2"> </div>
-                    <div class="flex flex-col justify-center items-center text-center"> <img src="assets/logos/client9.png" alt="Логотип клиента I" class="h-20 md:h-28 lg:h-36 grayscale opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer mb-2"> </div>
-                    <div class="flex flex-col justify-center items-center text-center"> <img src="assets/logos/client10.png" alt="Логотип клиента J" class="h-20 md:h-28 lg:h-36 grayscale opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-300 cursor-pointer mb-2"> </div>
-                </div>
+                <ul id="client-logos" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
+                    <li>
+                        <img src="assets/logos/client1.png" alt="" class="w-full aspect-square rounded-xl">
+                        <p class="mt-3 text-lg font-bold">Hermose</p>
+                    </li>
+                    <li>
+                        <img src="assets/logos/client7.png" alt="" class="w-full aspect-square rounded-xl">
+                        <p class="mt-3 text-lg font-bold">Primus</p>
+                    </li>
+                    <li>
+                        <img src="assets/logos/client8.png" alt="" class="w-full aspect-square rounded-xl">
+                        <p class="mt-3 text-lg font-bold">AN Accessories</p>
+                    </li>
+                    <li>
+                        <img src="assets/logos/client9.png" alt="" class="w-full aspect-square rounded-xl">
+                        <p class="mt-3 text-lg font-bold">Caspian Coast</p>
+                    </li>
+                    <li>
+                        <img src="assets/logos/client10.png" alt="" class="w-full aspect-square rounded-xl">
+                        <p class="mt-3 text-lg font-bold">Blok Repetitor</p>
+                    </li>
+                </ul>
             </div>
         </section>
-        <section id="about" class="py-20 bg-dark-bg">
-            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
-                <div class="md:w-1/2">
-                    <img src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?q=80&w=2071&auto=format&fit=crop" alt="Наша команда" class="rounded-lg shadow-2xl">
-                </div>
-                <div class="md:w-1/2">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Мы — архитекторы цифрового роста</h2>
-                    <p class="text-gray-300 mb-4">Агентство "THEONE" - это ваш надежный партнёр в мире цифрового маркетинга, который помогает брендам и бизнесам находить свои уникальные решения и достигать успеха.</p>
-                    <p class="text-gray-300">Ваш успех — это наш успех, и мы стремимся понять ваши уникальные цели, чтобы разработать индивидуальную и эффективную стратегию.</p>
+        <section id="about" class="py-20 md:py-32 bg-dark-bg">
+            <div class="container mx-auto px-6 grid items-center gap-12 md:grid-cols-2">
+                <div class="brand-mark h-64 md:h-[28rem]" aria-hidden="true"></div>
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tight text-white [text-wrap:balance]">Мы — архитекторы цифрового роста</h2>
+                    <p class="mt-6 text-lg text-gray-300">Агентство The One — это ваш надёжный партнёр в мире цифрового маркетинга, который помогает брендам и бизнесам находить свои уникальные решения и достигать успеха.</p>
+                    <p class="mt-4 text-lg text-gray-300">Ваш успех — это наш успех, и мы стремимся понять ваши уникальные цели, чтобы разработать индивидуальную и эффективную стратегию.</p>
                 </div>
             </div>
         </section>
@@ -207,9 +187,6 @@
 
 
         <section id="contact" class="py-20 bg-dark-bg flex items-center justify-center min-h-screen relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-48 h-48 bg-orange-500 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
-            <div class="absolute top-0 right-0 w-48 h-48 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>
-            <div class="absolute bottom-0 left-1/4 w-48 h-48 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-4000"></div>
         
             <div class="container mx-auto px-6 max-w-6xl bg-dark-primary rounded-lg shadow-2xl p-8 md:p-12 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="text-white">
@@ -237,15 +214,15 @@
                     </div>
         
                     <div class="mt-10">
-                        <h3 class="font-bold text-xl mb-4">Мы в соцсетях:</h3>
+                        <h3 class="font-bold text-xl mb-4">Мы в соцсетях</h3>
                         <div class="flex space-x-6">
-                            <a href="https://www.youtube.com/@theoneuz" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <a href="https://www.youtube.com/@theoneuz" aria-label="YouTube" class="text-gray-400 hover:text-white transition-colors duration-300">
                                 <i class="fab fa-youtube text-3xl"></i>
                             </a>
-                            <a href="https://www.instagram.com/theoneuz_group?igsh=MWZob2N2M3AwdDVkeg==" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <a href="https://www.instagram.com/theoneuz_group/" aria-label="Instagram" class="text-gray-400 hover:text-white transition-colors duration-300">
                                 <i class="fab fa-instagram text-3xl"></i>
                             </a>
-                            <a href="https://t.me/dauletbay_joldasbaev" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <a href="https://t.me/dauletbay_joldasbaev" aria-label="Telegram" class="text-gray-400 hover:text-white transition-colors duration-300">
                                 <i class="fab fa-telegram-plane text-3xl"></i>
                             </a>
                         </div>
@@ -254,66 +231,91 @@
         
                 <div>
                     <div class="text-center mb-10">
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-white">Напишите нам!</h2>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-white">Оставьте заявку</h3>
                     </div>
                     
-                    <form class="space-y-6">
+                    <!-- method/action: if the script fails, the browser still POSTs the lead instead of putting it in the URL -->
+                    <form action="/api/submit-form" method="post" class="space-y-6" novalidate>
                         <div>
-                            <input type="text" id="name" name="name" placeholder="Ваше имя" 
+                            <label for="name" class="block mb-2 text-sm font-bold text-gray-300">Ваше имя</label>
+                            <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error"
                                    class="w-full p-4 bg-dark-bg text-white rounded-md focus:outline-none focus:ring-2 focus:ring-secondary placeholder-gray-400 border border-gray-700">
+                            <p id="name-error" class="hidden mt-2 text-sm text-red-400"></p>
                         </div>
-        
-                        <div class="relative">
-                            <div class="flex items-center bg-dark-bg rounded-md border border-gray-700 focus-within:ring-2 focus-within:ring-secondary">
-                                <span class="p-4 flex items-center border-r border-gray-700">
+
+                        <div>
+                            <label for="phone" class="block mb-2 text-sm font-bold text-gray-300">Телефон</label>
+                            <div class="phone-field flex items-center bg-dark-bg rounded-md border border-gray-700 focus-within:ring-2 focus-within:ring-secondary">
+                                <span id="phone-prefix" class="p-4 flex items-center border-r border-gray-700">
                                     <img src="https://flagcdn.com/w20/uz.png" alt="Узбекистан" class="w-5 h-auto mr-2">
                                     <span class="text-white">+998</span>
                                 </span>
-                                <input type="tel" id="phone" name="phone" placeholder="99-999-99-99" 
-                                       class="flex-grow p-4 bg-transparent text-white rounded-r-md focus:outline-none placeholder-gray-400">
+                                <input type="tel" id="phone" name="phone" placeholder="91 123 45 67" required maxlength="20" inputmode="tel" autocomplete="tel-national" aria-describedby="phone-prefix phone-error"
+                                       class="min-w-0 flex-grow p-4 bg-transparent text-white rounded-r-md focus:outline-none placeholder-gray-400">
                             </div>
+                            <p id="phone-error" class="hidden mt-2 text-sm text-red-400"></p>
                         </div>
-        
+
                         <div>
-                            <input type="text" id="company" name="company" placeholder="Название вашей компании" 
+                            <label for="company" class="block mb-2 text-sm font-bold text-gray-300">Название компании <span class="font-normal text-gray-400">(необязательно)</span></label>
+                            <input type="text" id="company" name="company" maxlength="100" autocomplete="organization"
                                    class="w-full p-4 bg-dark-bg text-white rounded-md focus:outline-none focus:ring-2 focus:ring-secondary placeholder-gray-400 border border-gray-700">
                         </div>
-        
+
                         <div>
-                            <input type="text" id="position" name="position" placeholder="Ваша должность" 
+                            <label for="position" class="block mb-2 text-sm font-bold text-gray-300">Должность <span class="font-normal text-gray-400">(необязательно)</span></label>
+                            <input type="text" id="position" name="position" maxlength="100" autocomplete="organization-title"
                                    class="w-full p-4 bg-dark-bg text-white rounded-md focus:outline-none focus:ring-2 focus:ring-secondary placeholder-gray-400 border border-gray-700">
                         </div>
-        
-                        <div class="relative">
-                            <select id="service" name="service" 
-                                    class="w-full p-4 bg-dark-bg text-gray-400 rounded-md appearance-none focus:outline-none focus:ring-2 focus:ring-secondary border border-gray-700">
-                                <option value="" disabled selected hidden>Какая услуга вас интересует?</option>
-                                <option value="web-dev" class="text-white">Веб-разработка</option>
-                                <option value="seo" class="text-white">SEO продвижение</option>
-                                <option value="marketing" class="text-white">Маркетинг</option>
-                                <option value="design" class="text-white">Дизайн</option>
-                            </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
-                                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
-                                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 6.061 6.889 4.647 8.303z"/>
-                                </svg>
+
+                        <div>
+                            <label for="service" class="block mb-2 text-sm font-bold text-gray-300">Какая услуга вас интересует?</label>
+                            <div class="relative">
+                                <select id="service" name="service" required aria-describedby="service-error"
+                                        class="w-full p-4 pr-12 bg-dark-bg text-white rounded-md appearance-none focus:outline-none focus:ring-2 focus:ring-secondary border border-gray-700">
+                                    <option value="" disabled selected hidden>Выберите услугу</option>
+                                    <option value="web-dev" class="text-white">Веб-разработка</option>
+                                    <option value="seo" class="text-white">SEO-продвижение</option>
+                                    <option value="ppc" class="text-white">Контекстная реклама (PPC)</option>
+                                    <option value="marketing" class="text-white">Маркетинг и контент</option>
+                                    <option value="design" class="text-white">Дизайн</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                                    <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 6.061 6.889 4.647 8.303z"/>
+                                    </svg>
+                                </div>
                             </div>
+                            <p id="service-error" class="hidden mt-2 text-sm text-red-400"></p>
                         </div>
-        
+
                         <div>
-                            <input type="text" id="how-heard" name="how-heard" placeholder="Откуда вы узнали о The One?" 
+                            <label for="how-heard" class="block mb-2 text-sm font-bold text-gray-300">Откуда вы узнали о The One? <span class="font-normal text-gray-400">(необязательно)</span></label>
+                            <input type="text" id="how-heard" name="howHeard" maxlength="200"
                                    class="w-full p-4 bg-dark-bg text-white rounded-md focus:outline-none focus:ring-2 focus:ring-secondary placeholder-gray-400 border border-gray-700">
                         </div>
-        
+
+                        <!-- Honeypot: off-screen for people; spam bots fill it and the server drops the lead -->
+                        <div class="absolute -left-[9999px]" aria-hidden="true">
+                            <label for="website">Не заполняйте это поле</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <p class="text-xs text-gray-400 text-center pt-2">
-                            Нажав на кнопку, вы соглашаетесь на <a href="#" class="underline hover:text-white">обработку персональных данных</a>
+                            Нажав на кнопку, вы соглашаетесь на обработку персональных данных.
                         </p>
-        
+
                         <div class="text-center pt-4">
-                            <button type="submit" class="w-full py-4 px-6 bg-secondary text-dark-bg font-bold rounded-lg hover:bg-yellow-400 transition-colors duration-300 shadow-lg">
+                            <button type="submit" class="w-full py-4 px-6 bg-secondary text-dark-bg font-bold rounded-lg hover:bg-yellow-400 transition-colors duration-300 shadow-lg disabled:opacity-60 disabled:cursor-wait">
                                 Оставить заявку
                             </button>
                         </div>
+
+                        <div id="form-success" role="status" tabindex="-1" class="hidden text-center focus:outline-none">
+                            <p class="font-bold text-secondary">Заявка отправлена.</p>
+                            <p class="mt-1 text-sm text-gray-300">Мы свяжемся с вами в ближайшее время. Если удобнее, напишите нам в <a href="https://t.me/dauletbay_joldasbaev" class="underline hover:text-secondary">Telegram</a>.</p>
+                        </div>
+                        <p id="form-error" role="alert" class="hidden text-center text-sm text-red-400"></p>
                     </form>
                 </div>
             </div>
@@ -322,18 +324,19 @@
 
     <footer class="bg-dark-primary text-white py-10">
         <div class="container mx-auto px-6 text-center">
-            <p class="text-2xl font-extrabold tracking-tighter">TheOne</p>
+            <p class="text-2xl font-extrabold tracking-tighter">The One</p>
             <div class="flex justify-center space-x-6 my-4">
-                <a href="https://www.instagram.com/theoneuz_group?igsh=MWZob2N2M3AwdDVkeg==" class="text-gray-400 hover:text-secondary transition-colors duration-300"><i class="fab fa-instagram text-xl"></i></a>
-                <a href="https://www.youtube.com/@theoneuz" class="text-gray-400 hover:text-secondary transition-colors duration-300"><i class="fab fa-youtube text-xl"></i></a>
-                <a href="https://t.me/dauletbay_joldasbaev" class="text-gray-400 hover:text-secondary transition-colors duration-300"><i class="fab fa-telegram-plane text-xl"></i></a>
+                <a href="https://www.instagram.com/theoneuz_group/" aria-label="Instagram" class="text-gray-400 hover:text-secondary transition-colors duration-300"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="https://www.youtube.com/@theoneuz" aria-label="YouTube" class="text-gray-400 hover:text-secondary transition-colors duration-300"><i class="fab fa-youtube text-xl"></i></a>
+                <a href="https://t.me/dauletbay_joldasbaev" aria-label="Telegram" class="text-gray-400 hover:text-secondary transition-colors duration-300"><i class="fab fa-telegram-plane text-xl"></i></a>
             </div>
-            <p class="text-gray-500 text-sm">&copy; 2022 TheOne. Все права защищены.</p>
+            <p class="text-gray-500 text-sm">&copy; 2022–<span id="year">2026</span> The One. Все права защищены.</p>
         </div>
     </footer>
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('year').textContent = new Date().getFullYear();
         // Mobile menu toggle
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -353,6 +356,7 @@
         const volumeIcon = document.getElementById('volumeIcon');
 
         function updatePlayPauseIcon() {
+            playPauseButton.setAttribute('aria-label', myVideo.paused ? 'Воспроизвести видео' : 'Поставить видео на паузу');
             if (myVideo.paused) {
                 playPauseIcon.classList.remove('fa-pause');
                 playPauseIcon.classList.add('fa-play');
@@ -363,6 +367,7 @@
         }
 
         function updateVolumeIcon() {
+            muteToggleButton.setAttribute('aria-label', myVideo.muted ? 'Включить звук' : 'Выключить звук');
             if (myVideo.muted) {
                 volumeIcon.classList.remove('fa-volume-up');
                 volumeIcon.classList.add('fa-volume-mute');
@@ -449,51 +454,99 @@
         videoObserver.observe(myVideo);
         
         // Application form logic
-        // ИСПРАВЛЕНО: Селектор изменен с '#application-form form' на '#contact form'
         const form = document.querySelector('#contact form');
         if (form) {
+            const submitButton = form.querySelector('button[type="submit"]');
+            const successBox = document.getElementById('form-success');
+            const errorBox = document.getElementById('form-error');
+            const CALL_US = ' Или позвоните нам: +998 (91) 381-03-35.';
+            const requiredMessages = {
+                name: 'Укажите, как к вам обращаться.',
+                phone: 'Введите 9 цифр номера после +998, например 91 123 45 67.',
+                service: 'Выберите услугу из списка.'
+            };
+
+            // "91 123 45 67", "(91) 123-45-67" or a pasted "+998 91 123 45 67" -> 9 digits; anything else -> ''
+            const phoneDigits = (value) => {
+                const digits = value.replace(/\D/g, '');
+                const local = digits.length === 12 && digits.startsWith('998') ? digits.slice(3) : digits;
+                return local.length === 9 ? local : '';
+            };
+
+            const checkField = (key) => {
+                const field = form.elements[key];
+                const ok = key === 'phone' ? phoneDigits(field.value) !== '' : field.value.trim() !== '';
+                const error = document.getElementById(key + '-error');
+                error.textContent = ok ? '' : requiredMessages[key];
+                error.classList.toggle('hidden', ok);
+                if (ok) field.removeAttribute('aria-invalid'); else field.setAttribute('aria-invalid', 'true');
+                return ok;
+            };
+
+            // Once a field is flagged, re-check it while the visitor fixes it
+            Object.keys(requiredMessages).forEach((key) => {
+                const field = form.elements[key];
+                field.addEventListener(key === 'service' ? 'change' : 'input', () => {
+                    if (field.hasAttribute('aria-invalid')) checkField(key);
+                });
+            });
+
+            const showError = (text) => {
+                errorBox.classList.remove('hidden');
+                errorBox.textContent = text; // set after un-hiding so screen readers announce it
+            };
+
             form.addEventListener('submit', async function(event) {
                 event.preventDefault();
+                successBox.classList.add('hidden');
+                errorBox.classList.add('hidden');
+                errorBox.textContent = '';
 
-                const formData = {
-                    name: document.getElementById('name').value,
-                    phone: document.getElementById('phone').value,
-                    company: document.getElementById('company').value,
-                    position: document.getElementById('position').value,
-                    service: document.getElementById('service').value,
-                    howHeard: document.getElementById('how-heard').value
-                };
-
-                if (!formData.name || !formData.phone || !formData.service) {
-                    alert('Пожалуйста, заполните обязательные поля: Имя, Телефон, Услуга.');
+                const invalid = Object.keys(requiredMessages).filter((key) => !checkField(key));
+                if (invalid.length) {
+                    form.elements[invalid[0]].focus();
                     return;
                 }
 
-                const submitButton = form.querySelector('button[type="submit"]');
+                const value = (key) => form.elements[key].value.trim();
+                const formData = {
+                    name: value('name'),
+                    phone: '+998' + phoneDigits(value('phone')),
+                    company: value('company'),
+                    position: value('position'),
+                    service: value('service'),
+                    howHeard: value('howHeard'),
+                    website: value('website') // honeypot, empty for people
+                };
+
                 submitButton.disabled = true;
                 submitButton.textContent = 'Отправляем...';
 
                 try {
-                    // !!! ВАЖНО: Измените URL на путь к вашей Vercel Serverless Function
-                    const response = await fetch('/api/submit-form', {
+                    const response = await fetch(form.action, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
                         },
-                        body: JSON.stringify(formData)
+                        body: JSON.stringify(formData),
+                        // older Safari lacks AbortSignal.timeout; it just waits without a limit there
+                        signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
                     });
 
-                    const result = await response.json();
+                    const result = await response.json().catch(() => ({}));
 
                     if (response.ok) {
-                        alert('Ваша заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.');
                         form.reset();
+                        successBox.classList.remove('hidden');
+                        successBox.focus();
+                    } else if (response.status === 400 && result.message) {
+                        showError(result.message);
                     } else {
-                        alert('Произошла ошибка при отправке заявки: ' + (result.message || 'Неизвестная ошибка.'));
+                        showError('Не удалось отправить заявку. Попробуйте ещё раз через минуту.' + CALL_US);
                     }
                 } catch (error) {
                     console.error('Ошибка отправки формы:', error);
-                    alert('Ошибка сети или сервера. Пожалуйста, попробуйте еще раз.');
+                    showError('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.' + CALL_US);
                 } finally {
                     submitButton.disabled = false;
                     submitButton.textContent = 'Оставить заявку';

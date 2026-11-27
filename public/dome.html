@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One — агентство интернет-маркетинга</title>
+<meta name="description" content="Агентство цифрового маркетинга The One, Ташкент: веб-разработка, SEO-продвижение, контекстная реклама, маркетинг и контент, дизайн.">
+<meta name="theme-color" content="#0e5e66">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Golos+Text:wght@400;500;600&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ── Chorsu: one dome, five stalls, one counter ── */
+:root {
+    --teal: #0e5e66;
+    --teal-deep: #0a4a50;
+    --teal-night: #083b40;
+    --turq: #27b3b0;
+    --glaze: #4cc6c2;
+    --yellow: #f5e41a;   /* only where you can act */
+    --kraft: #c9a06a;
+    --ink: #14110f;
+    --tile: #eef3f2;
+    --mist: #c9e4e2;     /* secondary text on teal, 5.6:1 */
+    --slate: #3f5b5e;    /* secondary text on tile, 6.5:1 */
+    --line: #4f6f72;     /* input borders, 4.9:1 on tile */
+    --error: #b3261e;    /* 5.8:1 on tile */
+    --ring: var(--ink);
+    --header-h: 72px;
+    --bar-h: 0px;
+    --wrap: min(1320px, 90vw);
+    --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+    --body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --hand: "Caveat", "Golos Text", cursive;
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    /* square glazed tiles: turquoise diamond, deep-teal corners, white grout */
+    --tilework:
+        linear-gradient(90deg, rgb(238 243 242 / .5) 0 1.5px, transparent 1.5px),
+        linear-gradient(rgb(238 243 242 / .5) 0 1.5px, transparent 1.5px),
+        linear-gradient(45deg, var(--teal-deep) 24.5%, transparent 25.5% 74.5%, var(--teal-deep) 75.5%),
+        linear-gradient(-45deg, var(--teal-deep) 24.5%, transparent 25.5% 74.5%, var(--teal-deep) 75.5%),
+        linear-gradient(var(--turq), var(--turq));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-color: var(--teal) var(--tile);
+    accent-color: var(--teal);
+}
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+body {
+    margin: 0;
+    padding-bottom: var(--bar-h);
+    background: var(--tile);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+    caret-color: var(--teal);
+    -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--turq); color: var(--ink); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); text-wrap: balance; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+main { overflow-x: clip; }
+
+.wrap { width: var(--wrap); margin-inline: auto; }
+.on-teal { --ring: var(--yellow); }
+.tiled { background: var(--tilework); background-size: 28px 28px; background-repeat: round; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+    position: absolute; left: 16px; top: -120px; z-index: 100;
+    padding: 12px 18px; border: 3px solid var(--ink); border-radius: 6px;
+    background: var(--yellow); color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ── Buttons: yellow board = act here ── */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 60px; padding: 0 28px; border-radius: 6px;
+    text-decoration: none; cursor: pointer;
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background-color .2s, border-color .2s;
+}
+.btn--board {
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink);
+    font: 700 .9375rem/1.2 var(--display); letter-spacing: .04em; text-transform: uppercase;
+    box-shadow: 0 12px 22px -14px rgb(20 17 15 / .7);
+}
+.btn--board i { font-size: 1.3em; }
+.btn--board:hover { transform: translateY(-2px); box-shadow: 0 20px 28px -16px rgb(20 17 15 / .75); }
+.btn--board:active { transform: translateY(0); }
+.btn--board:disabled { opacity: .6; cursor: progress; transform: none; }
+.btn--ghost {
+    background: transparent; color: #fff; border: 2px solid rgb(255 255 255 / .7);
+    font: 600 1.0625rem/1.2 var(--body);
+}
+.btn--ghost:hover { border-color: #fff; background: rgb(255 255 255 / .08); }
+
+/* ── Header ── */
+.site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--teal); color: #fff;
+    border-bottom: 1px solid rgb(255 255 255 / .14);
+}
+.site-header__bar {
+    width: var(--wrap); height: var(--header-h); margin-inline: auto;
+    display: flex; align-items: center; gap: clamp(16px, 2.6vw, 44px);
+}
+.brand { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; border-radius: 4px; }
+.nav ul { display: flex; gap: clamp(12px, 2.2vw, 34px); }
+.nav a {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px;
+    color: #fff; font-weight: 500; font-size: 1rem; text-decoration: none;
+}
+.nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px;
+    background: var(--yellow); transform: scaleX(0); transform-origin: left;
+    transition: transform .35s var(--ease-out);
+}
+.nav a:hover::after { transform: scaleX(1); }
+.lang { display: flex; gap: 6px; }
+.lang__item {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 0 10px;
+    border: 1.5px solid rgb(255 255 255 / .5); border-radius: 4px;
+    font: 700 .75rem/1 var(--display); letter-spacing: .08em; color: #fff; text-decoration: none;
+}
+#menu-button {
+    display: none; place-items: center;
+    width: 48px; height: 48px; padding: 0;
+    border: 2px solid rgb(255 255 255 / .55); border-radius: 6px;
+    background: transparent; color: #fff; font-size: 1.25rem; cursor: pointer;
+}
+#menu-button .icon-close,
+#menu-button[aria-expanded="true"] .icon-open { display: none; }
+#menu-button[aria-expanded="true"] .icon-close { display: inline-block; }
+#site-menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 8px 16px 20px;
+    background: var(--teal-deep); border-bottom: 3px solid var(--ink);
+}
+#site-menu a {
+    display: flex; align-items: center; min-height: 56px;
+    border-bottom: 1px solid rgb(255 255 255 / .14);
+    color: #fff; font: 700 1.125rem/1.2 var(--display); text-decoration: none;
+}
+
+/* ── Hero: the dome ── */
+.hero {
+    --drum-h: 56px;
+    --W: min(var(--wrap), calc((100vh - var(--header-h) - var(--drum-h) - 56px) * 2));
+    background: var(--teal); color: #fff; overflow: clip;
+}
+@supports (height: 100svh) {
+    .hero { --W: min(var(--wrap), calc((100svh - var(--header-h) - var(--drum-h) - 56px) * 2)); }
+}
+.hero__stage {
+    width: var(--W); margin-inline: auto;
+    min-height: calc(100vh - var(--header-h) - var(--drum-h));
+    display: grid; align-items: end; justify-items: center;
+}
+@supports (height: 100svh) {
+    .hero__stage { min-height: calc(100svh - var(--header-h) - var(--drum-h)); }
+}
+.hero__stage > * { grid-area: 1 / 1; }
+.hero__text {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero h1 {
+    font-weight: 800;
+    font-size: min(6rem, calc(var(--W) * .058 - 8px));
+    line-height: 1.02; letter-spacing: -.025em; color: #fff;
+}
+.hero h1 .ln { display: block; }
+.hero__line {
+    margin-top: calc(var(--W) * .02); max-width: 40ch;
+    font-size: max(1rem, calc(var(--W) * .0145)); line-height: 1.45;
+    color: var(--mist); text-wrap: balance;
+}
+.hero__actions {
+    margin-top: calc(var(--W) * .03);
+    display: flex; align-items: flex-end; justify-content: center; gap: 14px;
+}
+.hero__actions .btn--board { min-height: 68px; padding-inline: 34px; font-size: 1rem; }
+
+/* Ribbed shell: glazed coffers between radial ribs, two courses */
+.dome {
+    position: relative; width: 100%; aspect-ratio: 2 / 1; overflow: hidden;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background:
+        linear-gradient(100deg, rgb(255 255 255 / .18), transparent 36%, transparent 60%, rgb(0 0 0 / .2)),
+        repeating-conic-gradient(from -90.5deg at 50% 100%,
+            var(--teal-night) 0deg .9deg, var(--glaze) 1.15deg 1.8deg,
+            var(--turq) 2.6deg 4.75deg, var(--teal-night) 5deg);
+}
+/* Calm inner field under the shell, where the inscription stands */
+.dome::before {
+    content: ""; position: absolute; left: 9%; right: 9%; bottom: 0;
+    aspect-ratio: 2 / 1; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background:
+        radial-gradient(circle farthest-side at 50% 100%, rgb(39 179 176 / .16), transparent 50%),
+        radial-gradient(circle farthest-side at 50% 100%, transparent 58%, rgb(0 0 0 / .24)),
+        repeating-conic-gradient(from -90.5deg at 50% 100%,
+            #0d575e 0deg .9deg, var(--teal-deep) 1.15deg 4.75deg, #0d575e 5deg);
+}
+/* Cornice, course line and outer edge */
+.dome::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(circle farthest-side at 50% 100%,
+        transparent calc(82% - 1.5px), var(--teal-night) calc(82% - .5px) calc(82% + 4.5px),
+        transparent calc(82% + 5.5px) calc(91% - 2px), var(--teal-night) calc(91% - 1px) calc(91% + 1px),
+        transparent calc(91% + 2px) calc(100% - 6.5px), var(--teal-night) calc(100% - 5.5px));
+}
+.dome__mark {
+    display: none; position: absolute; z-index: 1; left: 50%; bottom: 8%;
+    width: 24%; aspect-ratio: 1; translate: -50% 0;
+    background: var(--tile);
+    -webkit-mask: url(assets/logos/logo_w.png) center / contain no-repeat;
+    mask: url(assets/logos/logo_w.png) center / contain no-repeat;
+}
+
+/* The drum: an inscription running round the base, THE ONE at the front */
+.drum {
+    width: var(--W); height: var(--drum-h); margin-inline: auto;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    border-top: 2px solid var(--turq);
+    background:
+        linear-gradient(90deg, rgb(0 0 0 / .4), transparent 24%, transparent 76%, rgb(0 0 0 / .4)),
+        var(--teal-night);
+}
+.drum__band {
+    width: 100%; display: flex; justify-content: center; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.drum__text {
+    flex: none; white-space: nowrap;
+    font: 700 clamp(.6875rem, .95vw, .9375rem)/1 var(--display);
+    letter-spacing: .16em; color: #9fdad7;
+}
+.drum__text b { padding-inline: .3em; font-weight: 800; color: #fff; }
+
+/* ── Services: five stalls on one rail ── */
+.services { padding-block: clamp(72px, 9vw, 128px) clamp(96px, 11vw, 160px); }
+.services__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px 48px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px);
+}
+.services__title {
+    font-weight: 800; font-size: clamp(2.125rem, 4.6vw, 4rem);
+    line-height: 1.04; letter-spacing: -.025em; color: var(--teal);
+}
+.services__lead { justify-self: end; max-width: 46ch; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.55; }
+
+.stalls {
+    --string: 46px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto;
+}
+.stall {
+    position: relative; padding-top: var(--string);
+    display: grid; grid-row: span 2; grid-template-rows: subgrid;
+}
+.stall::before { /* rail segment; flush stalls make one rail */
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px;
+    background: var(--teal-night);
+}
+.stall:first-child::before { border-radius: 4px 0 0 4px; }
+.stall:last-child::before { border-radius: 0 4px 4px 0; }
+.stall__link {
+    position: relative; grid-row: span 2;
+    display: grid; grid-template-rows: subgrid;
+    color: var(--ink); text-decoration: none;
+    transform-origin: 50% calc(var(--string) * -1 + 3px);
+    transition: transform .9s cubic-bezier(.34, 1.56, .64, 1);
+    /* damped spring: overshoots, swings back, settles */
+    transition-timing-function: linear(0, 0.076, 0.268, 0.521, 0.786, 1.021, 1.199, 1.307, 1.346, 1.326, 1.263, 1.177, 1.085, 1.002, 0.937, 0.897, 0.881, 0.886, 0.906, 0.935, 0.967, 0.996, 1.019, 1.034, 1.041, 1.04, 1.034, 1.024, 1.013, 1.002, 0.994, 0.989, 0.986, 0.986, 0.988, 0.991, 0.995, 0.999, 1.002, 1.004, 1);
+}
+.stall__link:focus-visible { outline: none; }
+.board {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    min-height: 180px; padding: 40px 22px 20px;
+    border: 3px solid var(--ink); border-radius: 6px;
+    background:
+        radial-gradient(circle at calc(16% + 1px) 17px, var(--tile) 0 3px, var(--ink) 3.5px 6px, transparent 6.5px),
+        radial-gradient(circle at calc(84% - 1px) 17px, var(--tile) 0 3px, var(--ink) 3.5px 6px, transparent 6.5px),
+        var(--yellow);
+    box-shadow: 0 16px 24px -18px rgb(20 17 15 / .8);
+    transition: box-shadow .4s var(--ease-out);
+}
+.board::before { /* two strings from the rail to the eyelets */
+    content: ""; position: absolute; left: 16%; right: 16%;
+    top: calc(-3px - var(--string)); height: calc(var(--string) + 20px);
+    border-inline: 2px solid var(--ink); pointer-events: none;
+}
+.board__name {
+    font: 700 clamp(1rem, 1.3vw, 1.25rem)/1.16 var(--display);
+    letter-spacing: .015em; text-transform: uppercase; overflow-wrap: break-word;
+}
+.board__cue {
+    align-self: flex-end; flex: none;
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); color: var(--yellow); font-size: 1rem;
+    transition: transform .4s var(--ease-out);
+}
+.tag { /* kraft price card tied under the board */
+    position: relative; justify-self: center; align-self: start;
+    width: 84%; margin-top: 24px; padding: 20px 14px 12px; border-radius: 3px;
+    background:
+        radial-gradient(circle at 50% 10px, var(--tile) 0 3.5px, rgb(20 17 15 / .45) 4px 4.6px, transparent 5px),
+        var(--kraft);
+    font: 600 1.375rem/1.3 var(--hand); color: var(--ink); text-align: center;
+    box-shadow: 0 10px 16px -12px rgb(20 17 15 / .6);
+}
+.tag::before {
+    content: ""; position: absolute; top: -24px; left: calc(50% - 1px);
+    width: 2px; height: 34px; background: var(--ink);
+}
+@media (hover: hover) {
+    .stall__link:hover { z-index: 2; transform: rotate(2.4deg); }
+    .stall:nth-child(even) .stall__link:hover { transform: rotate(-2.4deg); }
+    .stall__link:hover .board__cue { transform: translateX(4px); }
+}
+.stall__link:focus-visible { z-index: 2; transform: rotate(2.4deg); }
+.stall:nth-child(even) .stall__link:focus-visible { transform: rotate(-2.4deg); }
+.stall__link:hover .board,
+.stall__link:focus-visible .board { box-shadow: 0 26px 30px -20px rgb(20 17 15 / .85); }
+.stall__link:focus-visible .board { outline: 3px solid var(--ink); outline-offset: 5px; }
+/* Deep link dome.html#seo: that stall swings and stays lit */
+.stall:target .stall__link { z-index: 3; animation: swing 2.6s ease-in-out .45s backwards; }
+.stall:target .board {
+    outline: 3px solid var(--teal); outline-offset: 6px;
+    box-shadow: 0 26px 30px -20px rgb(20 17 15 / .85);
+}
+@keyframes swing {
+    0%   { transform: rotate(0); animation-timing-function: cubic-bezier(.2, .7, .35, 1); }
+    9%   { transform: rotate(5deg); }
+    26%  { transform: rotate(-3.2deg); }
+    43%  { transform: rotate(1.9deg); }
+    59%  { transform: rotate(-1.1deg); }
+    75%  { transform: rotate(.6deg); }
+    89%  { transform: rotate(-.25deg); }
+    100% { transform: rotate(0); }
+}
+
+/* ── Benefits: rules of the bazaar, a glazed tile wall ── */
+.rules { padding-block: 0 clamp(96px, 11vw, 160px); }
+.rules__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(36px, 5vw, 88px); align-items: center;
+}
+.rules__title { font-weight: 800; font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.06; letter-spacing: -.025em; }
+.rules__intro { margin-top: 22px; max-width: 36ch; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); color: var(--slate); }
+.tiles {
+    position: relative;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr;
+    gap: 8px; padding: 8px; border-radius: 12px;
+    background: var(--teal-night);
+    box-shadow: 0 30px 50px -34px rgb(20 17 15 / .8);
+}
+.tile {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: clamp(26px, 3vw, 42px); border-radius: 5px;
+    background: radial-gradient(130% 90% at 12% 0%, rgb(255 255 255 / .16), transparent 58%), var(--teal);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 -14px 24px -14px rgb(0 0 0 / .25);
+}
+.tile:nth-child(2), .tile:nth-child(3) { background-color: var(--turq); color: var(--ink); }
+.tile h3 { font-weight: 700; font-size: clamp(1rem, 1.2vw, 1.1875rem); line-height: 1.22; letter-spacing: -.01em; overflow-wrap: break-word; hyphens: auto; }
+.tile p { font-size: 1rem; line-height: 1.55; }
+/* eight-point star where the four tiles meet */
+.tiles::before, .tiles::after {
+    content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none;
+    clip-path: polygon(50% 0%, 64.65% 14.64%, 85.36% 14.64%, 85.36% 35.35%, 100% 50%, 85.36% 64.65%, 85.36% 85.36%, 64.65% 85.36%, 50% 100%, 35.35% 85.36%, 14.64% 85.36%, 14.64% 64.65%, 0% 50%, 14.64% 35.35%, 14.64% 14.64%, 35.35% 14.64%);
+}
+.tiles::before { width: 68px; height: 68px; background: var(--teal-night); }
+.tiles::after { width: 44px; height: 44px; background: var(--tile); }
+
+/* ── Clients: shop signboards on a second rail ── */
+.clients { padding-block: clamp(80px, 10vw, 140px) clamp(56px, 7vw, 96px); background: var(--teal); color: #fff; }
+.clients__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
+.h-section { font-weight: 800; font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -.025em; }
+.clients__lead { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); color: var(--mist); }
+.signs {
+    --string: 36px; --gap: clamp(12px, 1.8vw, 26px);
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--gap); row-gap: 24px; margin-top: clamp(40px, 5vw, 64px);
+}
+.sign { position: relative; display: flex; padding-top: var(--string); }
+.sign::before { /* rail; segments meet across the gap */
+    content: ""; position: absolute; top: 0; height: 6px;
+    left: calc(var(--gap) / -2); right: calc(var(--gap) / -2);
+    background: var(--mist);
+}
+.sign::after {
+    content: ""; position: absolute; top: 3px; left: 24%; right: 24%;
+    height: calc(var(--string) - 3px); border-inline: 2px solid var(--mist);
+}
+.sign__board {
+    flex: 1; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 6px; background: #000;
+    box-shadow: 0 18px 26px -18px rgb(0 0 0 / .7);
+}
+.sign__logo { aspect-ratio: 1; overflow: hidden; }
+.sign__logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); }
+.sign__name { margin-top: auto; padding: 2px 10px 16px; font-size: .875rem; font-weight: 500; line-height: 1.3; text-align: center; color: #e8efee; }
+
+/* ── Showreel: a tile-framed screen ── */
+.reel { padding-block: clamp(48px, 6vw, 80px) clamp(96px, 11vw, 160px); background: var(--teal); color: #fff; }
+/* One element: the tilework lives in the border, the surface in the padding box */
+.frame {
+    --surface: var(--tile);
+    border: 14px solid transparent; border-radius: 10px;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--tilework) var(--surface);
+    background-size: 100% 100%, 28px 28px, 28px 28px, 28px 28px, 28px 28px, 28px 28px;
+    background-origin: padding-box, border-box, border-box, border-box, border-box, border-box;
+    background-repeat: no-repeat, round, round, round, round, round;
+    box-shadow: 0 34px 60px -36px rgb(0 0 0 / .75);
+}
+.screen {
+    --surface: #000;
+    position: relative; box-sizing: content-box; aspect-ratio: 16 / 9; overflow: hidden;
+    margin-top: clamp(32px, 4vw, 52px); border-width: clamp(12px, 1.5vw, 20px);
+}
+#showreel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.screen__controls { position: absolute; left: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); display: flex; gap: 10px; }
+.ctrl {
+    display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+    border: 3px solid var(--ink); border-radius: 50%;
+    background: var(--yellow); color: var(--ink); font-size: 1.0625rem; cursor: pointer;
+    box-shadow: 0 8px 16px -8px rgb(0 0 0 / .6);
+    transition: transform .25s var(--ease-out);
+}
+.ctrl:hover { transform: translateY(-2px); }
+.ctrl:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
+#video-toggle[data-state="playing"] .icon-play,
+#video-toggle[data-state="paused"] .icon-pause,
+#video-mute[aria-pressed="true"] .icon-sound,
+#video-mute[aria-pressed="false"] .icon-muted { display: none; }
+
+/* ── About: the keeper at the counter ── */
+.about { padding-block: clamp(96px, 11vw, 160px); }
+.about__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "keeper text";
+    gap: clamp(40px, 6vw, 112px); align-items: center;
+}
+.about__text { grid-area: text; }
+.about__title { font-weight: 800; font-size: clamp(2.125rem, 4.2vw, 3.75rem); line-height: 1.04; letter-spacing: -.025em; color: var(--teal); }
+.about__text p { margin-top: 26px; max-width: 58ch; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.65; }
+.about__text p + p { margin-top: 16px; color: var(--slate); }
+.keeper { grid-area: keeper; justify-self: center; width: 100%; max-width: 440px; }
+.keeper figure { margin: 0; }
+.keeper__arch { padding: 14px; border-radius: 999px 999px 0 0; }
+.keeper__arch img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 999px 999px 0 0; }
+.keeper figcaption {
+    display: flex; flex-direction: column; gap: 4px; padding: 16px 20px 18px;
+    background: var(--ink); color: #fff; text-align: center;
+}
+.keeper__name { font: 700 1.125rem/1.2 var(--display); letter-spacing: .01em; }
+.keeper__role { font-size: .9375rem; color: #cfd8d6; }
+.keeper .btn--board { width: 100%; min-height: 64px; border-radius: 0 0 8px 8px; }
+
+/* ── Contact: the counter ── */
+.counter { padding-block: clamp(96px, 11vw, 160px); background: var(--teal); color: #fff; }
+.counter__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 88px); align-items: start;
+}
+.counter__intro { margin-top: 22px; max-width: 40ch; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); color: var(--mist); }
+.counter__info > .btn--board { margin-top: 32px; }
+.direct { margin-top: 36px; border-top: 1px solid rgb(255 255 255 / .2); }
+.direct li { border-bottom: 1px solid rgb(255 255 255 / .2); }
+.direct a {
+    display: flex; align-items: center; gap: 14px; min-height: 60px;
+    color: #fff; text-decoration: none; font-weight: 600; font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.direct a:hover span { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
+.direct i { width: 22px; flex: none; text-align: center; color: var(--mist); }
+.socials { display: flex; gap: 12px; margin-top: 28px; }
+.socials a {
+    display: grid; place-items: center; width: 52px; height: 52px;
+    border: 2px solid rgb(255 255 255 / .6); border-radius: 6px;
+    color: #fff; font-size: 1.3rem; text-decoration: none;
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+.socials a:hover { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+
+.panel { --ring: var(--ink); padding: clamp(22px, 3.4vw, 48px); border-width: clamp(10px, 1.2vw, 14px); color: var(--ink); }
+#lead-form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field--full, .form-note, #lead-form > button, #form-success, #form-error { grid-column: 1 / -1; }
+#lead-form label { font-weight: 500; font-size: .9375rem; line-height: 1.35; }
+#lead-form label span { font-weight: 400; color: var(--slate); }
+#lead-form input, #lead-form select {
+    width: 100%; min-height: 52px; padding: 12px 14px;
+    font: inherit; font-size: 1.0625rem; color: var(--ink);
+    background: #fff; border: 2px solid var(--line); border-radius: 6px;
+    transition: border-color .2s;
+}
+#lead-form input:hover, #lead-form select:hover { border-color: var(--ink); }
+#lead-form input:focus-visible, #lead-form select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+#lead-form select {
+    appearance: none; -webkit-appearance: none; padding-right: 46px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position: calc(100% - 24px) 52%, calc(100% - 17px) 52%;
+    background-size: 7px 7px; background-repeat: no-repeat;
+}
+#service:invalid { color: #5f7476; }
+#service option { color: var(--ink); }
+.phone-field {
+    display: flex; align-items: stretch; overflow: hidden;
+    background: #fff; border: 2px solid var(--line); border-radius: 6px;
+    transition: border-color .2s;
+}
+.phone-field:hover { border-color: var(--ink); }
+.phone-field:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+#phone-prefix {
+    display: flex; align-items: center; padding: 0 12px 0 14px;
+    background: #e3ecea; border-right: 2px solid var(--line);
+    font-weight: 600; font-size: 1.0625rem; font-variant-numeric: tabular-nums;
+}
+#lead-form .phone-field input { min-height: 48px; border: 0; border-radius: 0; }
+#lead-form .phone-field input:focus-visible { outline: none; }
+#lead-form [aria-invalid="true"],
+#lead-form .phone-field:has([aria-invalid="true"]) { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+#lead-form .phone-field [aria-invalid="true"] { box-shadow: none; }
+.field-error, #form-error { color: var(--error); font-size: .9375rem; font-weight: 500; line-height: 1.4; }
+.form-note { font-size: .875rem; color: var(--slate); }
+#lead-form > button { width: 100%; min-height: 64px; }
+#form-success { padding: 18px 20px; border: 2px solid var(--teal); border-radius: 6px; background: #d6efed; color: var(--ink); }
+#form-success p:first-child { margin-bottom: 6px; font: 700 1rem/1.3 var(--display); }
+#form-success a { color: var(--teal); font-weight: 600; }
+#form-success:focus { outline: 3px solid var(--ink); outline-offset: 3px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ── Footer ── */
+.site-footer { position: relative; padding: 56px 0 44px; background: var(--ink); color: #cfd8d6; }
+.site-footer::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px;
+    background: var(--tilework); background-size: 14px 14px; background-repeat: round;
+}
+.site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.site-footer__bar p { font-size: .9375rem; }
+
+/* Fixed Telegram counter on phones */
+.tg-bar { display: none; }
+
+/* ── Responsive ── */
+@media (max-width: 1179px) {
+    .stalls { --string: 30px; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 10px; max-width: 640px; margin-inline: auto; }
+    .stall { display: block; grid-row: auto; }
+    .stall::before, .stall:first-child::before, .stall:last-child::before { border-radius: 4px; }
+    .stall__link { display: block; }
+    .rules__grid { grid-template-columns: minmax(0, 1fr); }
+    .board { min-height: 0; flex-direction: row; align-items: flex-end; padding: 40px 18px 18px 20px; }
+    .board__name { font-size: clamp(1.25rem, 5.2vw, 1.625rem); }
+    .tag { display: block; width: fit-content; max-width: 82%; margin: 20px auto 0; padding: 20px 20px 12px; }
+}
+
+@media (max-width: 1023px) {
+    :root { --header-h: 64px; }
+    .nav { display: none; }
+    #menu-button { display: inline-grid; }
+    .hero { --W: var(--wrap); --drum-h: 48px; }
+    .hero__stage {
+        width: auto; padding: clamp(28px, 6vw, 56px) 0 0;
+        display: flex; flex-direction: column; align-items: center;
+        min-height: calc(100vh - var(--header-h) - var(--drum-h) - var(--bar-h));
+    }
+    @supports (height: 100svh) {
+        .hero__stage { min-height: calc(100svh - var(--header-h) - var(--drum-h) - var(--bar-h)); }
+    }
+    .hero__text { width: var(--wrap); margin-block: auto; padding-bottom: clamp(28px, 5vw, 48px); }
+    .hero h1 { font-size: clamp(1.875rem, 9.2vw, 4.4rem); }
+    .hero__line { margin-top: 18px; max-width: 34em; font-size: clamp(1.0625rem, 2.6vw, 1.3rem); }
+    .hero__actions { margin-top: 28px; flex-wrap: wrap; align-items: center; }
+    .hero__actions .btn--board { min-height: 60px; }
+    .dome { width: var(--W); }
+    .dome__mark { display: block; }
+}
+
+@media (max-width: 900px) {
+    .counter__grid { grid-template-columns: minmax(0, 1fr); }
+    .about__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "keeper"; }
+    .keeper { max-width: 400px; }
+}
+
+@media (max-width: 720px) {
+    :root { --wrap: calc(100vw - 32px); --bar-h: 64px; }
+    .brand img { height: 36px !important; }
+    .hero__actions .btn--board { display: none; } /* the fixed bar is the counter here */
+    .services__head { grid-template-columns: minmax(0, 1fr); }
+    .services__lead { justify-self: start; }
+    .signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #lead-form { grid-template-columns: minmax(0, 1fr); }
+    .site-footer__bar { flex-direction: column; align-items: flex-start; }
+    .tg-bar {
+        position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; height: var(--bar-h);
+        display: flex; align-items: center; justify-content: center; gap: 12px;
+        background: var(--yellow); color: var(--ink); border-top: 3px solid var(--ink);
+        font: 700 .9375rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+    }
+    .tg-bar i { font-size: 1.4rem; }
+    .tg-bar:focus-visible { outline: 3px solid var(--ink); outline-offset: -9px; }
+}
+
+@media (max-width: 680px) {
+    .tiles { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+    .tiles::before, .tiles::after { display: none; }
+}
+
+@media (min-width: 1024px) {
+    #site-menu { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .stall__link:hover, .stall__link:focus-visible,
+    .stall:nth-child(even) .stall__link:hover, .stall:nth-child(even) .stall__link:focus-visible { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="site-header on-teal">
+    <div class="site-header__bar">
+        <a class="brand" href="#top"><img src="assets/logos/logo1.png" alt="The One" style="height:40px; aspect-ratio:1.87; object-fit:cover"></a>
+        <nav class="nav" aria-label="Основная навигация">
+            <ul>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#clients">Клиенты</a></li>
+                <li><a href="#showreel-section">Видео</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <ul class="lang" aria-label="Язык сайта">
+            <li><span class="lang__item" aria-current="true">RU</span></li>
+            <li hidden><a class="lang__item" href="uz.html" lang="uz">UZ</a></li>
+            <li hidden><a class="lang__item" href="en.html" lang="en">EN</a></li>
+        </ul>
+        <button id="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Меню"><i class="fa-solid fa-bars icon-open" aria-hidden="true"></i><i class="fa-solid fa-xmark icon-close" aria-hidden="true"></i></button>
+    </div>
+    <nav id="site-menu" hidden aria-label="Меню">
+        <ul>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#clients">Клиенты</a></li>
+            <li><a href="#showreel-section">Видео</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <section class="hero on-teal" id="top" aria-labelledby="hero-title">
+        <div class="hero__stage">
+            <div class="hero__text">
+                <h1 id="hero-title"><span class="ln">Всё для</span> <span class="ln">маркетинга&nbsp;—</span> <span class="ln">под одним куполом</span></h1>
+                <p class="hero__line">Сайт, SEO, реклама, контент и дизайн&nbsp;— одна команда, один контакт.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--board" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+                    <a class="btn btn--ghost" href="#contact">Оставить заявку</a>
+                </div>
+            </div>
+            <div class="dome" aria-hidden="true"><span class="dome__mark"></span></div>
+        </div>
+        <div class="drum" aria-hidden="true">
+            <div class="drum__band">
+                <p class="drum__text">ВЕБ-РАЗРАБОТКА · SEO · КОНТЕКСТНАЯ РЕКЛАМА · МАРКЕТИНГ И КОНТЕНТ · ДИЗАЙН · <b>THE ONE</b> · ВЕБ-РАЗРАБОТКА · SEO · КОНТЕКСТНАЯ РЕКЛАМА · МАРКЕТИНГ И КОНТЕНТ · ДИЗАЙН</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+        <div class="wrap">
+            <div class="services__head">
+                <h2 class="services__title" id="services-title">Услуги</h2>
+                <p class="services__lead">Мы — агентство цифрового маркетинга, ориентированное на результат. Наши услуги: веб-разработка, SEO-продвижение, контекстная реклама (PPC), маркетинг и контент, дизайн.</p>
+            </div>
+            <ul class="stalls" role="list">
+                <li class="stall" id="web">
+                    <a class="stall__link" href="#contact" data-service="web-dev">
+                        <span class="board"><span class="board__name">Веб-разработка</span><span class="board__cue"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only">, оставить заявку.</span></span></span>
+                        <span class="tag">Сайты и лендинги для вашего бизнеса.</span>
+                    </a>
+                </li>
+                <li class="stall" id="seo">
+                    <a class="stall__link" href="#contact" data-service="seo">
+                        <span class="board"><span class="board__name">SEO-продвижение</span><span class="board__cue"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only">, оставить заявку.</span></span></span>
+                        <span class="tag">Чтобы вас находили в поиске.</span>
+                    </a>
+                </li>
+                <li class="stall" id="ppc">
+                    <a class="stall__link" href="#contact" data-service="ppc">
+                        <span class="board"><span class="board__name">Контекстная реклама (PPC)</span><span class="board__cue"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only">, оставить заявку.</span></span></span>
+                        <span class="tag">Реклама для тех, кто уже ищет ваш товар или услугу.</span>
+                    </a>
+                </li>
+                <li class="stall" id="marketing">
+                    <a class="stall__link" href="#contact" data-service="marketing">
+                        <span class="board"><span class="board__name">Маркетинг и контент</span><span class="board__cue"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only">, оставить заявку.</span></span></span>
+                        <span class="tag">Стратегия, тексты и контент для ваших каналов.</span>
+                    </a>
+                </li>
+                <li class="stall" id="design">
+                    <a class="stall__link" href="#contact" data-service="design">
+                        <span class="board"><span class="board__name">Дизайн</span><span class="board__cue"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sr-only">, оставить заявку.</span></span></span>
+                        <span class="tag">Визуальный стиль и материалы для вашего бренда.</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="rules" id="benefits" aria-labelledby="rules-title">
+        <div class="wrap rules__grid">
+            <div>
+                <h2 class="rules__title" id="rules-title">Что вы получите, работая с нами</h2>
+                <p class="rules__intro">Мы предлагаем не просто услуги, а комплексные решения, нацеленные на ваш успех.</p>
+            </div>
+            <ul class="tiles" role="list">
+                <li class="tile">
+                    <h3>Персонализи&shy;рованные решения</h3>
+                    <p>Мы глубоко анализируем ваши уникальные потребности и разрабатываем стратегии, идеально подходящие именно вашему бизнесу.</p>
+                </li>
+                <li class="tile">
+                    <h3>Стратегии, проверенные данными</h3>
+                    <p>Наши подходы базируются на актуальных исследованиях, аналитике и последних тенденциях рынка для максимальной эффективности.</p>
+                </li>
+                <li class="tile">
+                    <h3>Команда опытных экспертов</h3>
+                    <p>С вами будет работать сплочённый коллектив профессионалов, досконально знающих своё дело в цифровом маркетинге.</p>
+                </li>
+                <li class="tile">
+                    <h3>Измеримый рост</h3>
+                    <p>Мы ориентированы на конкретные, прозрачные результаты, которые вы сможете отслеживать и оценивать в режиме реального времени.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="clients on-teal" id="clients" aria-labelledby="clients-title">
+        <div class="wrap">
+            <div class="clients__head">
+                <h2 class="h-section" id="clients-title">Нам доверяют</h2>
+                <p class="clients__lead">Мы гордимся работой с этими компаниями.</p>
+            </div>
+            <ul class="signs" role="list">
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client1.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Hermose</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client2.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">DollarsMarkets</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client3.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Grand Asia Travel &amp; Consulting</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client4.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Yasmin Gift Shop</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client5.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Kafolat Visa</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client6.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Dietolog Tursunboeva</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client7.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Primus</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client8.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">AN Accessories</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client9.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Caspian Coast</p></div></li>
+                <li class="sign"><div class="sign__board"><div class="sign__logo"><img src="assets/logos/client10.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div><p class="sign__name">Blok Repetitor</p></div></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="reel on-teal" id="showreel-section" aria-labelledby="reel-title">
+        <div class="wrap">
+            <h2 class="h-section" id="reel-title">Посмотрите, как мы работаем</h2>
+            <div class="screen frame">
+                <video id="showreel" muted loop playsinline preload="metadata"><source src="assets/videos/video.mp4" type="video/mp4">Ваш браузер не может воспроизвести это видео.</video>
+                <div class="screen__controls">
+                    <button id="video-toggle" class="ctrl" type="button" data-state="paused" aria-label="Воспроизвести видео"><i class="fa-solid fa-play icon-play" aria-hidden="true"></i><i class="fa-solid fa-pause icon-pause" aria-hidden="true"></i></button>
+                    <button id="video-mute" class="ctrl" type="button" aria-pressed="true" aria-label="Включить звук"><i class="fa-solid fa-volume-xmark icon-muted" aria-hidden="true"></i><i class="fa-solid fa-volume-high icon-sound" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap about__grid">
+            <div class="about__text">
+                <h2 class="about__title" id="about-title">Мы — архитекторы цифрового роста</h2>
+                <p>Агентство The One — это ваш надёжный партнёр в мире цифрового маркетинга, который помогает брендам и бизнесам находить свои уникальные решения и достигать успеха.</p>
+                <p>Ваш успех — это наш успех, и мы стремимся понять ваши уникальные цели, чтобы разработать индивидуальную и эффективную стратегию.</p>
+            </div>
+            <div class="keeper">
+                <figure>
+                    <div class="keeper__arch tiled"><img src="assets/logos/Basliq.JPG" alt="Dauletbay Joldasbaev, руководитель The One" width="912" height="760" loading="lazy" decoding="async"></div>
+                    <figcaption><span class="keeper__name">Dauletbay Joldasbaev</span><span class="keeper__role">Руководитель The One</span></figcaption>
+                </figure>
+                <a class="btn btn--board" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="counter on-teal" id="contact" aria-labelledby="contact-title">
+        <div class="wrap counter__grid">
+            <div class="counter__info">
+                <h2 class="h-section" id="contact-title">Свяжитесь с нами</h2>
+                <p class="counter__intro">Мы всегда готовы ответить на ваши вопросы и помочь с вашими проектами. Заполните форму или свяжитесь с нами напрямую.</p>
+                <a class="btn btn--board" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+                <ul class="direct">
+                    <li><a href="tel:+998913810335"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+998 (91) 381-03-35</span></a></li>
+                    <li><a href="tel:+998934897393"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+998 (93) 489-73-93</span></a></li>
+                    <li><a href="mailto:theonegroupuz@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>theonegroupuz@gmail.com</span></a></li>
+                </ul>
+                <ul class="socials">
+                    <li><a href="https://www.youtube.com/@theoneuz" aria-label="The One на YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.instagram.com/theoneuz_group/" aria-label="The One в Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                    <li><a href="https://t.me/dauletbay_joldasbaev" aria-label="Написать в Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="panel frame">
+                <form id="lead-form" action="/api/submit-form" method="post" novalidate>
+                    <div class="field">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error">
+                        <p id="name-error" class="field-error" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Телефон</label>
+                        <div class="phone-field"><span id="phone-prefix">+998</span>
+                            <input type="tel" id="phone" name="phone" placeholder="91 123 45 67" required maxlength="20" inputmode="tel" autocomplete="tel-national" aria-describedby="phone-prefix phone-error"></div>
+                        <p id="phone-error" class="field-error" hidden></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="company">Название компании <span>(необязательно)</span></label>
+                        <input type="text" id="company" name="company" maxlength="100" autocomplete="organization">
+                    </div>
+
+                    <div class="field">
+                        <label for="position">Должность <span>(необязательно)</span></label>
+                        <input type="text" id="position" name="position" maxlength="100" autocomplete="organization-title">
+                    </div>
+
+                    <div class="field field--full">
+                        <label for="service">Какая услуга вас интересует?</label>
+                        <select id="service" name="service" required aria-describedby="service-error">
+                            <option value="" disabled selected hidden>Выберите услугу</option>
+                            <option value="web-dev">Веб-разработка</option>
+                            <option value="seo">SEO-продвижение</option>
+                            <option value="ppc">Контекстная реклама (PPC)</option>
+                            <option value="marketing">Маркетинг и контент</option>
+                            <option value="design">Дизайн</option>
+                        </select>
+                        <p id="service-error" class="field-error" hidden></p>
+                    </div>
+
+                    <div class="field field--full">
+                        <label for="how-heard">Откуда вы узнали о The One? <span>(необязательно)</span></label>
+                        <input type="text" id="how-heard" name="howHeard" maxlength="200">
+                    </div>
+
+                    <!-- Honeypot: off-screen for people; spam bots fill it and the server drops the lead -->
+                    <div class="hp" aria-hidden="true"><label for="website">Не заполняйте это поле</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+                    <p class="form-note">Нажав на кнопку, вы соглашаетесь на обработку персональных данных.</p>
+                    <button class="btn btn--board" type="submit">Оставить заявку</button>
+
+                    <div id="form-success" role="status" tabindex="-1" hidden><p>Заявка отправлена.</p><p>Мы свяжемся с вами в ближайшее время. Если удобнее, напишите нам в <a href="https://t.me/dauletbay_joldasbaev">Telegram</a>.</p></div>
+                    <p id="form-error" role="alert" hidden></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer on-teal">
+    <div class="wrap site-footer__bar">
+        <img src="assets/logos/logo1.png" alt="The One" style="height:44px; aspect-ratio:1.87; object-fit:cover">
+        <p>© 2022–<span id="year">2026</span> The One. Все права защищены.</p>
+    </div>
+</footer>
+
+<a class="tg-bar" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span>Написать в Telegram</span></a>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

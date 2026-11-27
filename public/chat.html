@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The One — агентство интернет-маркетинга</title>
+<meta name="description" content="Агентство цифрового маркетинга The One, Ташкент: веб-разработка, SEO-продвижение, контекстная реклама, маркетинг и контент, дизайн.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/logos/logo_w.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --wall: #e6ecee;
+  --ink: #141a1f;
+  --in: #ffffff;
+  --out: #f5e41a;
+  --out-hover: #eadb0c;
+  --meta: #5f6d74;       /* 5.3:1 on white, 4.7:1 on the field grey */
+  --meta-out: #5b5410;   /* 5.9:1 on the yellow */
+  --soft-ink: #46545b;   /* composer text, 6.9:1 on the field grey */
+  --line: #dce3e6;
+  --field: #eef2f3;
+  --field-edge: #c3ced3;
+  --error: #b3261e;      /* 6.5:1 on white */
+  --error-bg: #fdf2f1;
+  --tg: #1a85c2;
+  --head: 64px;
+  --pane: clamp(300px, 25vw, 380px);
+  --r: 18px;
+  --lift: 0 1px 1.5px rgb(20 26 31 / .1);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--wall);
+  scroll-padding-top: calc(var(--head) + 16px);
+  scroll-padding-bottom: 96px;
+  scrollbar-color: #b6c3c8 transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 16px/1.5 Manrope, system-ui, sans-serif;
+  caret-color: var(--ink);
+  accent-color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--out); color: var(--ink); }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; -webkit-tap-highlight-color: rgb(245 228 26 / .35); }
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Wallpaper: the t/1 mark, tilted, in two sizes (CSS masks over logo_w.png) ---------- */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: -30vmax;
+  z-index: -1;
+  pointer-events: none;
+  transform: rotate(-14deg);
+}
+/* big marks on a 30px cell grid; three of every 25 cells are shown (conic quadrants pick the cells) */
+body::before {
+  background: rgb(20 26 31 / .06);
+  -webkit-mask:
+    url(assets/logos/logo_w.png) 0 0 / 30px 30px,
+    conic-gradient(at 30px 30px, #0000 75%, #000 0) 0 0 / 150px 150px,
+    conic-gradient(at 30px 30px, #0000 75%, #000 0) 120px 60px / 150px 150px,
+    conic-gradient(at 30px 30px, #0000 75%, #000 0) 90px 120px / 150px 150px;
+  -webkit-mask-composite: source-in, source-over, source-over;
+  mask:
+    url(assets/logos/logo_w.png) 0 0 / 30px 30px,
+    conic-gradient(at 30px 30px, #0000 75%, #000 0) 0 0 / 150px 150px,
+    conic-gradient(at 30px 30px, #0000 75%, #000 0) 120px 60px / 150px 150px,
+    conic-gradient(at 30px 30px, #0000 75%, #000 0) 90px 120px / 150px 150px;
+  mask-composite: intersect, add, add;
+}
+/* small marks centred in two of the empty cells */
+body::after {
+  background: rgb(20 26 31 / .07);
+  -webkit-mask:
+    url(assets/logos/logo_w.png) 7.5px 7.5px / 15px 15px,
+    conic-gradient(at 15px 15px, #0000 75%, #000 0) 67.5px 37.5px / 150px 150px,
+    conic-gradient(at 15px 15px, #0000 75%, #000 0) 37.5px 97.5px / 150px 150px;
+  -webkit-mask-composite: source-in, source-over;
+  mask:
+    url(assets/logos/logo_w.png) 7.5px 7.5px / 15px 15px,
+    conic-gradient(at 15px 15px, #0000 75%, #000 0) 67.5px 37.5px / 150px 150px,
+    conic-gradient(at 15px 15px, #0000 75%, #000 0) 37.5px 97.5px / 150px 150px;
+  mask-composite: intersect, add;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -80px; z-index: 100;
+  padding: 12px 16px; border-radius: 12px;
+  background: var(--ink); color: #fff; font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+.skip:focus-visible { outline-color: var(--out); }
+
+/* ---------- App shell ---------- */
+.chat { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+
+.head {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--head);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 8px 0 14px;
+  padding: 0 max(8px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.who { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.ava { flex: none; display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #7f7a9c; }
+/* face-centred crop of the 912x760 portrait */
+.ava img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); transform-origin: 43% 3%; }
+.who-text { min-width: 0; display: flex; flex-direction: column; }
+.who-name { font-size: 17px; font-weight: 800; line-height: 20px; letter-spacing: -.01em; }
+.who-sub { font-size: 13px; line-height: 16px; color: var(--meta); }
+.who-sub > span:not(.sep) { white-space: nowrap; }
+@media (max-width: 559px) {
+  .who-sub > span:not(.sep) { display: block; }
+  .who-sub .sep { display: none; }
+}
+
+.nav-desk { display: none; }
+.nav-desk a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 10px;
+  border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.nav-desk a:hover { background: var(--field); }
+
+.lang { flex: none; display: flex; gap: 4px; }
+.lang > * {
+  position: relative; display: inline-flex; align-items: center; height: 30px; padding: 0 8px;
+  border: 1.5px solid var(--line); border-radius: 8px;
+  font-size: 13px; font-weight: 800; line-height: 1; text-decoration: none;
+}
+.lang > [aria-current="true"] { border-color: var(--ink); }
+.lang a::after { content: ""; position: absolute; inset: -8px -3px; }
+.lang a:hover { background: var(--field); }
+
+#menu-button {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 12px; background: none; color: var(--ink); font-size: 20px; cursor: pointer;
+}
+#menu-button:hover { background: var(--field); }
+#menu-button[aria-expanded="true"] .fa-bars,
+#menu-button[aria-expanded="false"] .fa-xmark { display: none; }
+#site-menu {
+  position: absolute; top: calc(100% + 6px); right: 8px;
+  min-width: 232px; padding: 6px;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 14px 34px -10px rgb(20 26 31 / .32), 0 2px 6px rgb(20 26 31 / .08);
+}
+#site-menu a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 14px;
+  border-radius: 10px; font-weight: 600; text-decoration: none;
+}
+#site-menu a:hover { background: var(--field); }
+
+@media (min-width: 960px) {
+  .head { padding-inline: 20px; gap: 12px; }
+  .nav-desk { display: flex; flex: none; }
+  #menu-button, #site-menu { display: none !important; }
+}
+
+/* ---------- Conversation ---------- */
+.log {
+  flex: 1 0 auto;
+  width: min(720px, 100% - 32px);
+  margin: 0 auto;
+  padding: 14px 0 32px;
+  display: flex; flex-direction: column; gap: 30px;
+}
+@media (min-width: 960px) { .log { font-size: 17px; padding-top: 22px; gap: 40px; } }
+
+.run { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.in + .out, .out + .in { margin-top: 10px; }
+
+.chip {
+  align-self: center; margin: 2px 0 10px;
+  padding: 5px 12px; border-radius: 999px;
+  background: #fff; color: var(--meta); box-shadow: var(--lift);
+  font-size: 13px; font-weight: 600; line-height: 18px;
+}
+
+.msg {
+  --bg: var(--in);
+  position: relative; display: flow-root;
+  max-width: min(86%, 560px);
+  padding: 8px 14px 9px;
+  background: var(--bg); color: var(--ink);
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.msg.out { --bg: var(--out); align-self: flex-end; max-width: min(82%, 460px); }
+.msg a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.msg a:hover { text-decoration-thickness: 2.5px; }
+.msg p + p { margin-top: .6em; }
+.msg h2 {
+  margin: 2px 0 6px;
+  font-size: clamp(1.5625rem, 1.2rem + 1.1vw, 1.875rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+/* tails: only the last bubble of a run carries one */
+.tail.in { border-bottom-left-radius: 0; }
+.tail.out { border-bottom-right-radius: 0; }
+.tail::after {
+  content: ""; position: absolute; bottom: 0; width: 11px; height: 16px; pointer-events: none;
+  filter: drop-shadow(0 1px .5px rgb(20 26 31 / .1));
+}
+.tail.in::after { left: -10px; background: radial-gradient(10px 16px at 0 0, #0000 97%, var(--bg)); }
+.tail.out::after { right: -10px; background: radial-gradient(10px 16px at 100% 0, #0000 97%, var(--bg)); }
+
+.time {
+  float: right; position: relative; top: 7px; margin-left: 12px;
+  font-size: 12px; font-weight: 600; line-height: 16px; color: var(--meta);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.out .time { color: var(--meta-out); }
+.time i { margin-left: 4px; font-size: 11px; }
+.time.end { float: none; display: block; top: auto; margin: 6px 0 -2px; text-align: right; }
+
+.wide { width: min(100%, 620px); max-width: none; container-type: inline-size; }
+
+/* first viewport */
+.big { display: flex; flex-direction: column; width: 100%; margin: 8px 0 6px; }
+.big h1 {
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+  font-weight: 600; line-height: 1.04; letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.big h1 .punch { display: block; font-weight: 800; }
+.stamp {
+  align-self: flex-end; margin-top: 8px; padding: 2px 9px; border-radius: 999px;
+  background: #fff; color: var(--meta); box-shadow: var(--lift);
+  font-size: 12px; font-weight: 600; line-height: 18px; font-variant-numeric: tabular-nums;
+}
+
+.kb-msg { width: min(100%, 560px); display: flex; flex-direction: column; gap: 6px; }
+.kb-msg .msg { max-width: none; }
+.kb { display: flex; flex-wrap: wrap; gap: 6px; }
+.kb li { flex: 1 1 auto; display: flex; }
+.kb a {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 16px;
+  background: var(--out); border-radius: 12px; box-shadow: 0 1px 2px rgb(20 26 31 / .16);
+  font-size: 15px; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none;
+  transition: background-color .15s, transform .2s var(--ease);
+}
+.kb a:hover { background: var(--out-hover); }
+.kb a:active { transform: translateY(1px); }
+
+.thread { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 10px; }
+.thread:empty { display: none; }
+.typing { display: flex; gap: 5px; padding: 15px 16px; }
+/* one wave across the dots: the indicator only lives ~600ms */
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--meta); opacity: .35; animation: dot .46s ease-in-out both; }
+.typing span:nth-child(2) { animation-delay: .06s; }
+.typing span:nth-child(3) { animation-delay: .12s; }
+@keyframes dot { 50% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pop { animation: pop .45s var(--ease) both; }
+  .pop.out { transform-origin: 100% 100%; }
+  .pop.in { transform-origin: 0 100%; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+
+/* services list message */
+.svc { margin: 12px -14px 0; border-top: 1px solid var(--line); }
+.svc li {
+  display: grid; grid-template-columns: 1fr; gap: 2px 18px; align-items: center;
+  padding: 12px 14px; border-bottom: 1px solid var(--line);
+}
+.svc h3 { font-size: 1.25em; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.act {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; font-size: 15px; font-weight: 600; white-space: nowrap;
+  text-decoration: underline;
+}
+.act i { font-size: 13px; transition: transform .25s var(--ease); }
+.act:hover i { transform: translateX(3px); }
+@container (min-width: 500px) {
+  .svc li { grid-template-columns: 1fr auto; }
+  .svc li .act { grid-column: 2; grid-row: 1 / span 2; }
+}
+.svc li:target { background: #fcf6b9; }
+@media (prefers-reduced-motion: no-preference) {
+  .svc li:target { animation: found 2.6s var(--ease) both; }
+  @keyframes found { from { background: #fbf19a; } to { background: #fff0; } }
+}
+
+/* benefits: the mark as the bullet */
+.points { margin-top: 12px; display: grid; gap: 14px; }
+.points li { display: grid; grid-template-columns: 16px 1fr; gap: 1px 12px; }
+.points li::before {
+  content: ""; grid-row: 1 / span 2; width: 16px; height: 22px; margin-top: 2px;
+  background: var(--ink);
+  -webkit-mask: url(assets/logos/logo_w.png) center / contain no-repeat;
+  mask: url(assets/logos/logo_w.png) center / contain no-repeat;
+}
+.points h3 { font-size: 1.25em; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+
+/* media bubbles */
+.media-msg { padding: 4px; }
+.media-msg .cap { padding: 8px 10px 5px; }
+.album-msg { width: min(100%, 560px); max-width: none; }
+.album { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; border-radius: 14px; overflow: hidden; }
+.tile { grid-column: span 4; aspect-ratio: 1; overflow: hidden; background: #000; }
+.tile:nth-child(n+7) { grid-column: span 3; }
+/* the client files are 1080px squares with the logo in the middle third */
+.tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.6); }
+.names { margin-top: 8px; display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.names li:not(:last-child)::after { content: "·"; content: "·" / ""; margin: 0 .45em; color: var(--meta); }
+
+.video-msg { width: min(100%, 620px); max-width: none; }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
+#showreel { width: 100%; height: 100%; object-fit: cover; cursor: pointer; background: #000; color: #fff; }
+#video-toggle, #video-mute {
+  position: absolute; bottom: 10px; display: grid; place-items: center;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(20 26 31 / .72); color: #fff; font-size: 16px;
+}
+#video-toggle { left: 10px; }
+#video-mute { right: 10px; }
+#video-toggle[data-state="paused"] {
+  left: 50%; bottom: 50%; transform: translate(-50%, 50%);
+  width: 68px; height: 68px; font-size: 22px;
+  background: var(--out); color: var(--ink);
+  box-shadow: 0 8px 22px -6px rgb(0 0 0 / .55);
+}
+#video-toggle .icon-play { margin-left: 3px; }
+#video-toggle:hover, #video-mute:hover { background: rgb(20 26 31 / .9); }
+#video-toggle[data-state="paused"]:hover { background: var(--out-hover); }
+#video-toggle:focus-visible, #video-mute:focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+#video-toggle[data-state="playing"] .icon-play,
+#video-toggle[data-state="paused"] .icon-pause,
+#video-mute[aria-pressed="true"] .icon-sound,
+#video-mute[aria-pressed="false"] .icon-muted { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #video-toggle { transition: left .4s var(--ease), bottom .4s var(--ease), transform .4s var(--ease), width .4s var(--ease), height .4s var(--ease), background-color .2s, color .2s; }
+}
+.cap-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.cap-row h2 { margin: 0; }
+.cap-row .time { float: none; top: 0; flex: none; margin-bottom: 2px; }
+
+.photo-msg { width: min(100%, 480px); max-width: none; }
+.photo { border-radius: 14px; overflow: hidden; background: var(--line); }
+.photo img { width: 100%; height: auto; }
+.sender { padding: 6px 10px 8px; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.sender span { font-weight: 400; color: var(--meta); }
+
+/* contact: form bubble + tappable contact messages */
+.form-msg { width: min(100%, 640px); max-width: none; padding: 14px 16px 12px; container-type: inline-size; }
+.form-msg h3 { margin-bottom: 14px; font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -.015em; }
+#lead-form { position: relative; display: grid; gap: 14px; }
+@container (min-width: 520px) {
+  #lead-form { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  #lead-form .f-wide { grid-column: 1 / -1; }
+}
+.f { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.f label { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.f label span { font-weight: 400; color: var(--meta); }
+#lead-form input, #lead-form select {
+  width: 100%; min-height: 52px; padding: 12px 14px;
+  font: inherit; font-size: 16px; line-height: 1.3; color: var(--ink);
+  background-color: var(--field); border: 1.5px solid transparent; border-radius: 12px;
+  transition: border-color .15s, background-color .15s;
+}
+#lead-form input::placeholder { color: var(--meta); opacity: 1; }
+#lead-form input:hover, #lead-form select:hover { border-color: var(--field-edge); }
+#lead-form input:focus-visible, #lead-form select:focus-visible { background-color: #fff; outline: 2px solid var(--ink); outline-offset: 2px; }
+#lead-form select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23141a1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+#service:invalid { color: var(--meta); }
+#service option { color: var(--ink); }
+.phone-field {
+  display: flex; align-items: center; min-height: 52px;
+  background-color: var(--field); border: 1.5px solid transparent; border-radius: 12px;
+  transition: border-color .15s, background-color .15s;
+}
+.phone-field:hover { border-color: var(--field-edge); }
+.phone-field:focus-within { background-color: #fff; outline: 2px solid var(--ink); outline-offset: 2px; }
+#phone-prefix { flex: none; padding: 0 10px 0 14px; border-right: 1px solid var(--field-edge); font-weight: 600; line-height: 24px; }
+#lead-form .phone-field input { min-height: 49px; background-color: transparent; border: 0; }
+#lead-form .phone-field input:focus-visible { outline: none; }
+#lead-form input[aria-invalid="true"], #lead-form select[aria-invalid="true"], .phone-field:has([aria-invalid="true"]) { border-color: var(--error); background-color: var(--error-bg); }
+#lead-form .phone-field [aria-invalid="true"] { background-color: transparent; }
+.field-error, #form-error { color: var(--error); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.consent { font-size: 13px; line-height: 1.45; color: var(--meta); }
+#lead-form button[type="submit"] {
+  min-height: 54px; padding: 0 24px; border: 0; border-radius: 14px;
+  background: var(--out); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 2px 6px -2px rgb(20 26 31 / .3);
+  transition: background-color .15s, transform .2s var(--ease);
+}
+#lead-form button[type="submit"]:hover { background: var(--out-hover); }
+#lead-form button[type="submit"]:active { transform: translateY(1px); }
+#lead-form button[type="submit"]:disabled { opacity: .65; cursor: progress; }
+#form-success { padding: 14px 16px; border-radius: 12px; background: var(--field); }
+#form-success p:first-child { font-weight: 800; }
+#form-success p + p { margin-top: 4px; }
+
+.reach { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; }
+.reach:hover { --bg: #f4f7f8; }
+.reach .ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--out); font-size: 15px; }
+.reach a { font-weight: 800; text-decoration: underline; }
+.reach a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.reach a:focus-visible { outline: none; }
+.reach:has(a:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.reach .time { float: none; top: 4px; margin-left: auto; align-self: flex-end; }
+
+/* ---------- Profile: info pane on desktop, contact card message on phones ---------- */
+.profile { width: min(720px, 100% - 32px); margin: 0 auto 26px; }
+.pane-top, .rows { display: none; }
+.card {
+  --bg: #fff; position: relative;
+  width: min(100%, 380px);
+  display: grid; grid-template-columns: 64px 1fr; column-gap: 14px; align-items: center;
+  padding: 14px; background: var(--bg); border-radius: var(--r); box-shadow: var(--lift);
+}
+.card .ava { width: 64px; height: 64px; grid-row: span 2; }
+.card h2 { align-self: end; font-size: 18px; font-weight: 800; line-height: 1.25; }
+.role { align-self: start; font-size: 14px; color: var(--meta); }
+.btn-tg {
+  grid-column: 1 / -1; margin-top: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 20px; border-radius: 14px;
+  background: var(--out); color: var(--ink); font-weight: 800; text-decoration: none;
+  box-shadow: 0 2px 6px -2px rgb(20 26 31 / .3);
+  transition: background-color .15s;
+}
+.btn-tg i { font-size: 20px; }
+.btn-tg:hover { background: var(--out-hover); }
+.socials { grid-column: 1 / -1; margin-top: 10px; display: flex; justify-content: center; gap: 8px; }
+.socials a {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--field); font-size: 18px; text-decoration: none; transition: background-color .15s;
+}
+.socials a:hover { background: var(--out); }
+
+@media (min-width: 1100px) {
+  .chat { margin-right: var(--pane); }
+  .profile {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;
+    width: var(--pane); margin: 0;
+    background: #fff; border-left: 1px solid var(--line);
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  }
+  .pane-top { display: flex; align-items: center; height: var(--head); padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .wordmark { height: 30px; width: auto; aspect-ratio: 1.87; object-fit: cover; }
+  .card {
+    width: auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 32px 24px 28px; border-radius: 0; box-shadow: none;
+  }
+  .card::after { display: none; }
+  .card .ava { width: 132px; height: 132px; margin-bottom: 16px; }
+  .card h2 { font-size: 22px; letter-spacing: -.01em; }
+  .role { margin-top: 2px; font-size: 15px; }
+  .btn-tg { align-self: stretch; margin-top: 22px; }
+  .rows { display: block; align-self: stretch; margin-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+  .rows li {
+    position: relative; display: flex; align-items: center; gap: 16px;
+    padding: 11px 8px; border-bottom: 1px solid var(--line);
+  }
+  .rows li:hover { background: var(--field); }
+  .rows i { width: 20px; text-align: center; font-size: 17px; }
+  .rows a { display: block; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .rows a::after { content: ""; position: absolute; inset: 0; }
+  .rows a:focus-visible { outline: none; }
+  .rows li:has(a:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: -2px; }
+  .rows .l { display: block; font-size: 13px; color: var(--meta); }
+  .socials { margin-top: 20px; }
+}
+
+/* ---------- Footer system message + composer ---------- */
+.sys { display: flex; justify-content: center; padding: 0 16px 22px; }
+.sys .chip { margin: 0; display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 8px; text-align: center; }
+.chip-logo { height: 15px; width: auto; aspect-ratio: 1.87; object-fit: cover; }
+
+.composer {
+  position: sticky; bottom: 0; z-index: 30;
+  padding: 8px 12px;
+  background: #fff; border-top: 1px solid var(--line);
+}
+.composer-in { max-width: 720px; margin: 0 auto env(safe-area-inset-bottom); display: flex; align-items: center; gap: 4px; }
+.clip {
+  flex: none; width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 50%; font-size: 20px; text-decoration: none; transition: background-color .15s;
+}
+.clip:hover { background: var(--field); }
+.compose { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-decoration: none; border-radius: 26px; }
+.compose-field {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 12px 18px; border-radius: 24px; line-height: 24px;
+  background: var(--field); color: var(--soft-ink); font-weight: 600;
+  transition: background-color .15s;
+}
+.compose-field i { flex: none; font-size: 20px; color: var(--tg); }
+.compose-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.send {
+  flex: none; width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--out); font-size: 18px;
+  box-shadow: 0 2px 6px -2px rgb(20 26 31 / .35);
+  transition: background-color .15s, transform .25s var(--ease);
+}
+.compose:hover .compose-field { background: #e4eaec; }
+.compose:hover .send { background: var(--out-hover); }
+.compose:active .send { transform: scale(.93); }
+.compose:focus-visible { outline-offset: 3px; }
+@media (min-width: 960px) { .composer { padding-block: 10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к переписке</a>
+
+<div class="chat">
+  <header class="head">
+    <div class="who">
+      <span class="ava"><img src="assets/logos/Basliq.JPG" alt="" width="912" height="760"></span>
+      <span class="who-text">
+        <span class="who-name">The One</span>
+        <span class="who-sub"><span>Dauletbay Joldasbaev</span><span class="sep"> · </span><span>руководитель</span></span>
+      </span>
+    </div>
+    <nav class="nav-desk" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#clients">Клиенты</a>
+      <a href="#showreel-section">Видео</a>
+      <a href="#about">О нас</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык">
+      <span lang="ru" aria-current="true">RU</span>
+      <a href="uz.html" lang="uz" hidden>UZ</a>
+      <a href="en.html" lang="en" hidden>EN</a>
+    </div>
+    <button id="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Меню"><i class="fa-solid fa-bars" aria-hidden="true"></i><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <nav id="site-menu" hidden aria-label="Меню">
+      <a href="#services">Услуги</a>
+      <a href="#clients">Клиенты</a>
+      <a href="#showreel-section">Видео</a>
+      <a href="#about">О нас</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <main id="main" class="log">
+    <section class="run" aria-labelledby="hero-title">
+      <p class="chip">Сегодня</p>
+      <p class="msg in">Здравствуйте! Это The One — агентство цифрового маркетинга в Ташкенте.<span class="time" aria-hidden="true">09:00</span></p>
+      <div class="big in">
+        <h1 id="hero-title"><span>Сайт, SEO, реклама, контент и дизайн —</span> <span class="punch">одна команда, один контакт.</span></h1>
+        <span class="stamp" aria-hidden="true">09:00</span>
+      </div>
+      <div class="kb-msg in">
+        <p class="msg in tail">Чем можем помочь?<span class="time" aria-hidden="true">09:00</span></p>
+        <ul class="kb" role="list" aria-label="Выберите услугу">
+          <li><a href="#web">Веб-разработка</a></li>
+          <li><a href="#seo">SEO-продвижение</a></li>
+          <li><a href="#ppc">Контекстная реклама (PPC)</a></li>
+          <li><a href="#marketing">Маркетинг и контент</a></li>
+          <li><a href="#design">Дизайн</a></li>
+        </ul>
+      </div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+    </section>
+
+    <section id="services" class="run" aria-labelledby="services-title">
+      <div class="msg in tail wide">
+        <h2 id="services-title">Услуги</h2>
+        <p>Мы — агентство цифрового маркетинга, ориентированное на результат. Наши услуги: веб-разработка, SEO-продвижение, контекстная реклама (PPC), маркетинг и контент, дизайн.</p>
+        <ul class="svc">
+          <li id="web">
+            <h3>Веб-разработка</h3>
+            <p>Сайты и лендинги для вашего бизнеса.</p>
+            <a class="act" href="#contact" data-service="web-dev">Оставить заявку<span class="vh">: Веб-разработка</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </li>
+          <li id="seo">
+            <h3>SEO-продвижение</h3>
+            <p>Чтобы вас находили в поиске.</p>
+            <a class="act" href="#contact" data-service="seo">Оставить заявку<span class="vh">: SEO-продвижение</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </li>
+          <li id="ppc">
+            <h3>Контекстная реклама (PPC)</h3>
+            <p>Реклама для тех, кто уже ищет ваш товар или услугу.</p>
+            <a class="act" href="#contact" data-service="ppc">Оставить заявку<span class="vh">: Контекстная реклама</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </li>
+          <li id="marketing">
+            <h3>Маркетинг и контент</h3>
+            <p>Стратегия, тексты и контент для ваших каналов.</p>
+            <a class="act" href="#contact" data-service="marketing">Оставить заявку<span class="vh">: Маркетинг и контент</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </li>
+          <li id="design">
+            <h3>Дизайн</h3>
+            <p>Визуальный стиль и материалы для вашего бренда.</p>
+            <a class="act" href="#contact" data-service="design">Оставить заявку<span class="vh">: Дизайн</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </li>
+        </ul>
+        <span class="time end" aria-hidden="true">09:01</span>
+      </div>
+    </section>
+
+    <section id="benefits" class="run" aria-labelledby="benefits-title">
+      <p class="msg out tail">Что я получу, если буду работать с вами?<span class="time" aria-hidden="true">09:02<i class="fa-solid fa-check-double"></i></span></p>
+      <div class="msg in tail wide">
+        <h2 id="benefits-title">Что вы получите, работая с нами</h2>
+        <p>Мы предлагаем не просто услуги, а комплексные решения, нацеленные на ваш успех.</p>
+        <ul class="points">
+          <li><h3>Персонализированные решения</h3><p>Мы глубоко анализируем ваши уникальные потребности и разрабатываем стратегии, идеально подходящие именно вашему бизнесу.</p></li>
+          <li><h3>Стратегии, проверенные данными</h3><p>Наши подходы базируются на актуальных исследованиях, аналитике и последних тенденциях рынка для максимальной эффективности.</p></li>
+          <li><h3>Команда опытных экспертов</h3><p>С вами будет работать сплочённый коллектив профессионалов, досконально знающих своё дело в цифровом маркетинге.</p></li>
+          <li><h3>Измеримый рост</h3><p>Мы ориентированы на конкретные, прозрачные результаты, которые вы сможете отслеживать и оценивать в режиме реального времени.</p></li>
+        </ul>
+        <span class="time end" aria-hidden="true">09:02</span>
+      </div>
+    </section>
+
+    <section id="clients" class="run" aria-labelledby="clients-title">
+      <p class="msg out tail">С кем вы уже работали?<span class="time" aria-hidden="true">09:03<i class="fa-solid fa-check-double"></i></span></p>
+      <div class="msg in tail media-msg album-msg">
+        <div class="album">
+          <span class="tile"><img src="assets/logos/client1.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client2.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client3.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client4.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client5.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client6.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client7.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client8.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client9.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+          <span class="tile"><img src="assets/logos/client10.png" alt="" width="1080" height="1080" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="cap">
+          <h2 id="clients-title">Нам доверяют</h2>
+          <p>Мы гордимся работой с этими компаниями.</p>
+          <ul class="names">
+            <li>Hermose</li>
+            <li>DollarsMarkets</li>
+            <li>Grand Asia Travel &amp; Consulting</li>
+            <li>Yasmin Gift Shop</li>
+            <li>Kafolat Visa</li>
+            <li>Dietolog Tursunboeva</li>
+            <li>Primus</li>
+            <li>AN Accessories</li>
+            <li>Caspian Coast</li>
+            <li>Blok Repetitor</li>
+          </ul>
+          <span class="time end" aria-hidden="true">09:03</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="showreel-section" class="run" aria-labelledby="showreel-title">
+      <p class="msg out tail">Можно посмотреть, как вы работаете?<span class="time" aria-hidden="true">09:04<i class="fa-solid fa-check-double"></i></span></p>
+      <div class="msg in tail media-msg video-msg">
+        <div class="player">
+          <video id="showreel" muted loop playsinline preload="metadata"><source src="assets/videos/video.mp4" type="video/mp4">Ваш браузер не может воспроизвести это видео.</video>
+          <button id="video-toggle" type="button" data-state="paused" aria-label="Воспроизвести видео"><i class="fa-solid fa-play icon-play" aria-hidden="true"></i><i class="fa-solid fa-pause icon-pause" aria-hidden="true"></i></button>
+          <button id="video-mute" type="button" aria-pressed="true" aria-label="Включить звук"><i class="fa-solid fa-volume-xmark icon-muted" aria-hidden="true"></i><i class="fa-solid fa-volume-high icon-sound" aria-hidden="true"></i></button>
+        </div>
+        <div class="cap cap-row">
+          <h2 id="showreel-title">Посмотрите, как мы работаем</h2>
+          <span class="time" aria-hidden="true">09:04</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="run" aria-labelledby="about-title">
+      <p class="msg out tail">Кто стоит за The One?<span class="time" aria-hidden="true">09:05<i class="fa-solid fa-check-double"></i></span></p>
+      <div class="msg in tail media-msg photo-msg">
+        <p class="sender">Dauletbay Joldasbaev <span>· Руководитель The One</span></p>
+        <div class="photo"><img src="assets/logos/Basliq.JPG" alt="Dauletbay Joldasbaev, руководитель The One" width="912" height="760" loading="lazy" decoding="async"></div>
+        <div class="cap">
+          <h2 id="about-title">Мы — архитекторы цифрового роста</h2>
+          <p>Агентство The One — это ваш надёжный партнёр в мире цифрового маркетинга, который помогает брендам и бизнесам находить свои уникальные решения и достигать успеха.</p>
+          <p>Ваш успех — это наш успех, и мы стремимся понять ваши уникальные цели, чтобы разработать индивидуальную и эффективную стратегию.</p>
+          <span class="time end" aria-hidden="true">09:05</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="run" aria-labelledby="contact-title">
+      <p class="msg out tail">Как с вами связаться?<span class="time" aria-hidden="true">09:06<i class="fa-solid fa-check-double"></i></span></p>
+      <div class="msg in media-msg photo-msg">
+        <div class="photo"><img src="assets/logos/background.jpg" alt="Визитка The One в руке" width="1280" height="848" loading="lazy" decoding="async"></div>
+        <div class="cap">
+          <h2 id="contact-title">Свяжитесь с нами</h2>
+          <p>Мы всегда готовы ответить на ваши вопросы и помочь с вашими проектами. Заполните форму или свяжитесь с нами напрямую.</p>
+          <span class="time end" aria-hidden="true">09:06</span>
+        </div>
+      </div>
+
+      <div class="msg in form-msg">
+        <h3>Оставьте заявку</h3>
+        <form id="lead-form" action="/api/submit-form" method="post" novalidate>
+          <div class="f">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error">
+            <p id="name-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="f">
+            <label for="phone">Телефон</label>
+            <div class="phone-field"><span id="phone-prefix">+998</span>
+              <input type="tel" id="phone" name="phone" placeholder="91 123 45 67" required maxlength="20" inputmode="tel" autocomplete="tel-national" aria-describedby="phone-prefix phone-error"></div>
+            <p id="phone-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="f">
+            <label for="company">Название компании <span>(необязательно)</span></label>
+            <input type="text" id="company" name="company" maxlength="100" autocomplete="organization">
+          </div>
+
+          <div class="f">
+            <label for="position">Должность <span>(необязательно)</span></label>
+            <input type="text" id="position" name="position" maxlength="100" autocomplete="organization-title">
+          </div>
+
+          <div class="f f-wide">
+            <label for="service">Какая услуга вас интересует?</label>
+            <select id="service" name="service" required aria-describedby="service-error">
+              <option value="" disabled selected hidden>Выберите услугу</option>
+              <option value="web-dev">Веб-разработка</option>
+              <option value="seo">SEO-продвижение</option>
+              <option value="ppc">Контекстная реклама (PPC)</option>
+              <option value="marketing">Маркетинг и контент</option>
+              <option value="design">Дизайн</option>
+            </select>
+            <p id="service-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="f f-wide">
+            <label for="how-heard">Откуда вы узнали о The One? <span>(необязательно)</span></label>
+            <input type="text" id="how-heard" name="howHeard" maxlength="200">
+          </div>
+
+          <!-- Honeypot: off-screen for people; spam bots fill it and the server drops the lead -->
+          <div class="hp" aria-hidden="true"><label for="website">Не заполняйте это поле</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+          <p class="consent f-wide">Нажав на кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          <button type="submit" class="f-wide">Оставить заявку</button>
+
+          <div id="form-success" class="f-wide" role="status" tabindex="-1" hidden><p>Заявка отправлена.</p><p>Мы свяжемся с вами в ближайшее время. Если удобнее, напишите нам в <a href="https://t.me/dauletbay_joldasbaev">Telegram</a>.</p></div>
+          <p id="form-error" class="f-wide" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <p class="msg in reach"><span class="ic" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><a href="tel:+998913810335">+998 (91) 381-03-35</a><span class="time" aria-hidden="true">09:06</span></p>
+      <p class="msg in reach"><span class="ic" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><a href="tel:+998934897393">+998 (93) 489-73-93</a><span class="time" aria-hidden="true">09:06</span></p>
+      <p class="msg in tail reach"><span class="ic" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span><a href="mailto:theonegroupuz@gmail.com">theonegroupuz@gmail.com</a><span class="time" aria-hidden="true">09:06</span></p>
+    </section>
+  </main>
+
+  <aside class="profile" id="profile" aria-labelledby="profile-name">
+    <div class="pane-top"><img class="wordmark" src="assets/logos/logo.png" alt="The One" width="1200" height="1200"></div>
+    <div class="card in tail">
+      <span class="ava"><img src="assets/logos/Basliq.JPG" alt="" width="912" height="760"></span>
+      <h2 id="profile-name">Dauletbay Joldasbaev</h2>
+      <p class="role">Руководитель The One</p>
+      <a class="btn-tg" href="https://t.me/dauletbay_joldasbaev"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Написать в Telegram</a>
+      <ul class="rows">
+        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span><a href="tel:+998913810335">+998 (91) 381-03-35</a><span class="l">Телефон</span></span></li>
+        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span><a href="tel:+998934897393">+998 (93) 489-73-93</a><span class="l">Телефон</span></span></li>
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><a href="mailto:theonegroupuz@gmail.com">theonegroupuz@gmail.com</a><span class="l">Почта</span></span></li>
+      </ul>
+      <ul class="socials">
+        <li><a href="https://www.youtube.com/@theoneuz" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.instagram.com/theoneuz_group/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://t.me/dauletbay_joldasbaev" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <footer class="sys">
+    <p class="chip"><img class="chip-logo" src="assets/logos/logo.png" alt="" width="1200" height="1200" loading="lazy"><span>© 2022–<span id="year">2026</span> The One. Все права защищены.</span></p>
+  </footer>
+
+  <div class="composer">
+    <div class="composer-in">
+      <a class="clip" href="#contact" aria-label="Оставить заявку"><i class="fa-solid fa-paperclip" aria-hidden="true"></i></a>
+      <a class="compose" href="https://t.me/dauletbay_joldasbaev">
+        <span class="compose-field"><i class="fa-brands fa-telegram" aria-hidden="true"></i><span class="compose-text">Написать в Telegram…</span></span>
+        <span class="send" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Quick replies: the tapped service is posted as the visitor's message, The One "types", then answers inline.
+// Without JS the keys are plain links to the service rows (#web, #seo, ...).
+(() => {
+  const thread = document.getElementById('thread');
+  if (!thread) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let busy = false;
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const stamp = (read) => {
+    const t = node('span', 'time', new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }));
+    t.setAttribute('aria-hidden', 'true');
+    if (read) t.append(node('i', 'fa-solid fa-check-double'));
+    return t;
+  };
+  const post = (el) => {
+    thread.append(el);
+    el.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+  };
+
+  document.querySelectorAll('.kb a').forEach((key) => key.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (busy) return;
+    const row = document.querySelector(key.hash);
+    const lead = row.querySelector('[data-service]');
+    const name = row.querySelector('h3').textContent;
+
+    const ask = node('p', 'msg out tail pop', name);
+    ask.append(stamp(true));
+    post(ask);
+
+    const answer = () => {
+      const reply = node('p', 'msg in tail pop', row.querySelector('p').textContent + ' ');
+      const link = node('a', '', 'Оставить заявку');
+      link.href = '#contact';
+      link.dataset.service = lead.dataset.service;
+      link.append(node('span', 'vh', ': ' + name));
+      // site.js only binds links present at load, so hand the click to the row's own link (preselects the form, jumps to it)
+      link.addEventListener('click', (e) => { e.preventDefault(); lead.click(); });
+      reply.append(link, stamp(false));
+      post(reply);
+      busy = false;
+    };
+    if (still.matches) { answer(); return; }
+
+    busy = true;
+    const typing = node('div', 'msg in tail typing pop');
+    typing.setAttribute('aria-hidden', 'true');
+    typing.append(node('span'), node('span'), node('span'));
+    post(typing);
+    setTimeout(() => { typing.remove(); answer(); }, 600);
+  }));
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
